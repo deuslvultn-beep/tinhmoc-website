@@ -1,0 +1,92 @@
+/* Tinh Mộc Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --tm-espresso-900: #1a0e06;
+  --tm-espresso-800: #251710;
+  --tm-espresso-700: #321d0c;
+  --tm-espresso-600: #3d271a;
+  --tm-espresso-500: #5a3a23;
+  --tm-cream-50: #e1d6c8;
+  --tm-cream-100: #d7cbbe;
+  --tm-cream-200: #d3cec8;
+  --tm-cream-300: #c3b8a6;
+  --tm-cream-400: #a89d8a;
+  --tm-amber-300: #e9c684;
+  --tm-amber-500: #c9953d;
+  --tm-amber-600: #a87423;
+  --tm-amber-700: #7c5212;
+  --tm-clay-400: #c97a4a;
+  --tm-clay-500: #a85a2c;
+  --tm-clay-600: #7e3f1d;
+  --tm-olive-300: #c8b884;
+  --tm-olive-500: #b6a264;
+  --tm-olive-700: #868441;
+  --tm-olive-800: #5d5a2d;
+  --tm-jade-400: var(--tm-olive-500);
+  --tm-jade-600: var(--tm-olive-700);
+  --tm-lapis-500: #2a4a7a;
+  --tm-lapis-300: #6a8ab8;
+  --tm-ink: #1a1208;
+  --tm-smoke: #6a5a48;
+  --tm-mist: #a89a82;
+  --tm-white: #ffffff;
+  --bg: var(--tm-cream-100);
+  --bg-alt: var(--tm-cream-50);
+  --bg-card: var(--tm-cream-200);
+  --bg-dark: var(--tm-espresso-800);
+  --bg-darker: var(--tm-espresso-900);
+  --fg1: var(--tm-espresso-600);
+  --fg2: var(--tm-smoke);
+  --fg3: var(--tm-mist);
+  --fg-on-dark: var(--tm-cream-50);
+  --fg-on-dark-2: var(--tm-cream-300);
+  --brand: var(--tm-espresso-600);
+  --brand-strong: var(--tm-espresso-800);
+  --accent: var(--tm-amber-500);
+  --accent-strong: var(--tm-amber-700);
+  --accent-soft: var(--tm-amber-300);
+  --border: #3d271a2e;
+  --border-strong: var(--tm-espresso-600);
+  --border-gold: var(--tm-amber-500);
+  --hairline: #3d271a1a;
+  --shadow-sm: 0 1px 2px rgba(29,18,10,0.08);
+  --shadow-md: 0 6px 18px rgba(29,18,10,0.12);
+  --shadow-lg: 0 24px 56px rgba(29,18,10,0.22);
+  --shadow-warm: 0 30px 80px -20px rgba(124,82,18,0.35);
+  --shadow-inset-paper: inset 0 0 0 1px rgba(75,46,26,0.06);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --font-display: "Cormorant Garamond", "Fraunces", "EB Garamond", Georgia, serif;
+  --font-serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono: "Roboto Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+.tm-display { font-family: var(--font-display); font-size: 120px; line-height: 1.05; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+.tm-h1 { font-family: var(--font-serif); font-size: 64px; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em; }
+.tm-h2 { font-family: var(--font-serif); font-size: 44px; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em; }
+.tm-h3 { font-family: var(--font-sans); font-size: 22px; line-height: 1.3; font-weight: 500; }
+.tm-h4 { font-family: var(--font-sans); font-size: 18px; line-height: 1.35; font-weight: 500; }
+.tm-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; font-weight: 400; }
+.tm-lede { font-family: var(--font-serif); font-size: 20px; line-height: 1.5; font-weight: 400; font-style: italic; }
+.tm-couplet { font-family: var(--font-serif); font-size: 14px; line-height: 1.55; font-weight: 400; font-style: italic; }
+.tm-italic-en { font-family: var(--font-serif); font-size: 14px; line-height: 1.55; font-weight: 400; font-style: italic; }
+.tm-caption { font-family: var(--font-sans); font-size: 12px; line-height: 1.45; font-weight: 400; }
+.tm-eyebrow { font-family: var(--font-sans); font-size: 11px; line-height: 1.55; font-weight: 400; letter-spacing: 0.24em; }
+.tm-mono { font-family: var(--font-mono); font-size: 13px; line-height: 1.55; font-weight: 400; }
+@font-face { font-family: "Roboto Mono"; src: url("assets/fonts/RobotoMono-VariableFont_wght.ttf") format("truetype"); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url("assets/fonts/RobotoMono-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 100 700; font-style: italic; font-display: swap; }

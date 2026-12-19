@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — Google Ads AW-18583863005 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18583863005"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18583863005');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d7cbbe">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Tinh Mộc">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Tinh Mộc — Trầm Việt có hồn, Di sản có gu</title>
+<meta name="description" content="Tinh Mộc — trầm Việt có hồn, di sản có gu. Nụ trầm, nhang trầm và bộ quà tặng thủ công.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="cart.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="interactions.css">
+<style>
+  body { margin: 0; background: var(--bg); }
+  #app { min-height: 100vh; } /* min-width cho máy tính nằm trong mobile.css */
+  .overlay { position: fixed; inset: 0; background: rgba(29,18,10,.5); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .modal { background: var(--bg); max-width: 560px; width: 90%; max-height: 90vh; overflow: auto; padding: 48px; position: relative; box-shadow: var(--shadow-warm); box-sizing: border-box; }
+  /* Giỏ hàng dùng màu & font của Tinh Mộc (ghi đè cả chế độ tối của cart.css vì site chỉ có nền sáng) */
+  .tm-cart, .tm-cart-fab, .tm-toast {
+    --cart-bg: var(--bg); --cart-surface: var(--bg-alt); --cart-ink: var(--fg1); --cart-muted: var(--fg2);
+    --cart-line: var(--border); --cart-accent: var(--tm-espresso-600); --cart-accent-ink: var(--tm-cream-50);
+    --cart-gold: var(--tm-amber-500); --cart-danger: var(--tm-clay-600);
+    --cart-serif: var(--font-display); --cart-sans: var(--font-sans);
+  }
+  .tm-cart .tm-btn, .tm-invoice-toggle { border-radius: 0; }
+  .close { position: absolute; top: 16px; right: 20px; background: 0; border: 0; font-size: 22px; color: var(--fg1); cursor: pointer; }
+</style>
+<!-- Màn chào video: quyết định & bắt đầu tải video thật sớm (trước React) để kịp phát trên mạng chậm.
+     interactions.js dựng lớp phủ và phát khi trang sẵn sàng. ?intro=1 = luôn xem (để kiểm tra). -->
+<script>
+(function () {
+  try {
+    var force = /[?&]intro=1\b/.test(location.search), seen = false;
+    try { seen = sessionStorage.getItem("tm-intro") === "1"; } catch (e) { seen = true; }
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var c = navigator.connection || {};
+    if (!force && (seen || reduce || c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
+    var wide = innerWidth / Math.max(1, innerHeight) >= 1.2, name = wide ? "1280" : "720sq";
+    var v = document.createElement("video");
+    v.muted = true; v.defaultMuted = true; v.preload = "auto"; v.playsInline = true;
+    ["muted", "playsinline", "webkit-playsinline"].forEach(function (a) { v.setAttribute(a, ""); });
+    [["webm", "video/webm; codecs=vp9"], ["mp4", "video/mp4"]].forEach(function (t) {
+      var s = document.createElement("source"); s.src = "assets/intro/tinhmoc-intro-" + name + "." + t[0]; s.type = t[1]; v.appendChild(s);
+    });
+    v.load();
+    window.__tmIntro = { video: v, wide: wide, t0: Date.now() };
+    document.documentElement.classList.add("tm-intro-on");
+  } catch (e) {}
+})();
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="ds-bundle.js"></script>
+<script src="cart-config.js"></script>
+<script src="cart.js" defer></script>
+<script src="interactions.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Nội dung trang nằm trong data.json — sửa file đó để thêm sản phẩm, hộp quà hoặc dịch vụ.
+   Ảnh để trong assets/web/, trong data.json chỉ ghi tên file. */
+(function () {
+  var h = React.createElement, useState = React.useState;
+  var NS = window.TinhMCDesignSystem_5a6ac3 || {};
+  var ASSETS = "assets/web/";
+
+  // ----- Song ngữ -----
+  // Dữ liệu trong data.json: mỗi trường chữ là {vi, en}; localize() rút ra đúng thứ tiếng.
+  // Nhãn cứng nằm trong ds-bundle.js thì không sửa được bằng props, nên dùng từ điển tra theo
+  // chính câu tiếng Việt (kiểu msgid của gettext): tiếng Việt vẫn là bản gốc duy nhất trong code,
+  // từ điển chỉ chen vào khi đang ở chế độ EN.
+  var LANG = "vi", DICT = {};
+  var _ce = React.createElement;
+  React.createElement = function (type, props) {
+    if (LANG !== "vi") {
+      for (var i = 2; i < arguments.length; i++) {
+        if (typeof arguments[i] === "string") {
+          var tr = DICT[arguments[i].trim()];
+          if (tr) arguments[i] = tr;
+        }
+      }
+    }
+    return _ce.apply(this, arguments);
+  };
+  function localize(v, lang) {
+    if (v === null || typeof v !== "object") return v;
+    if (Array.isArray(v)) return v.map(function (x) { return localize(x, lang); });
+    if (typeof v.vi === "string" && Object.keys(v).length <= 2) return v[lang] || v.vi;
+    var out = {};
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) out[k] = localize(v[k], lang);
+    return out;
+  }
+
+  var eyebrow = { fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: "var(--fg2)" };
+  var btn = { background: "var(--tm-espresso-600)", color: "var(--tm-cream-50)", border: 0, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", cursor: "pointer" };
+  var field = { border: 0, borderBottom: "1px solid var(--border-strong)", padding: "8px 2px", fontSize: 15, background: "transparent", outline: 0 };
+
+  // tên file trong data.json -> đường dẫn thật
+  function withImg(list) {
+    if (!list || !list.length) return undefined; // để component dùng dữ liệu dự phòng trong bundle
+    return list.map(function (it) {
+      var c = Object.assign({}, it);
+      if (c.img && c.img.indexOf("/") === -1) c.img = ASSETS + c.img;
+      return c;
+    });
+  }
+
+  function ServicesSection(props) {
+    var items = props.items || [], onCTA = props.onCTA;
+    if (!items.length) return null;
+    var solo = items.length === 1;
+    function card(s) {
+      var pic = s.img && h("img", { src: s.img, alt: s.name, loading: "lazy", decoding: "async", style: { width: "100%", display: "block", objectFit: "cover", aspectRatio: solo ? "4 / 5" : "1 / 1" } });
+      var text = h("div", null,
+        s.tag && h("div", { style: eyebrow }, s.tag),
+        h("div", { style: { fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: solo ? 64 : 34, lineHeight: 1.05, color: "var(--fg1)", margin: "8px 0 14px" } }, s.name),
+        s.desc && h("div", { style: { fontFamily: "var(--font-serif)", fontSize: 16, lineHeight: 1.6, color: "var(--fg1)", maxWidth: 420 } }, s.desc),
+        s.cta && h("button", {
+          style: Object.assign({ marginTop: 28, padding: "13px 26px" }, btn),
+          onClick: function () { if (onCTA) onCTA(s.action || "workshop"); }
+        }, s.cta));
+      // một dịch vụ: ảnh và chữ là hai ô riêng của lưới hai cột
+      if (solo) return h(React.Fragment, { key: s.id }, pic, text);
+      return h("div", { key: s.id, style: { display: "flex", flexDirection: "column", gap: 18 } }, pic, text);
+    }
+    return h("section", { id: "services", style: { background: "var(--bg)", padding: "96px 56px" } },
+      h("div", { style: { maxWidth: 1280, margin: "0 auto" } },
+        h("div", { style: { marginBottom: 48 } },
+          h("div", { style: eyebrow }, (props.ui && props.ui.eyebrow) || "Dịch vụ"),
+          h("h2", { style: { fontFamily: "var(--font-serif)", fontSize: 44, margin: "10px 0 0", color: "var(--fg1)" } }, (props.ui && props.ui.heading) || "Trải nghiệm cùng Tinh Mộc")),
+        h("div", { style: { display: "grid", gridTemplateColumns: solo ? "1fr 1fr" : "repeat(" + Math.min(items.length, 3) + ", 1fr)", gap: solo ? 56 : 32, alignItems: "center" } },
+          items.map(card))));
+  }
+
+  // Bốc mã theo email: cùng một email luôn ra cùng một mã, nên refresh không đổi được kết quả.
+  // Vì mã suy ra từ email, Tinh Mộc có thể kiểm chứng lại mã khách đọc mà không cần tra sổ.
+  function fnv1a(str) {
+    var hv = 2166136261;
+    for (var i = 0; i < str.length; i++) { hv ^= str.charCodeAt(i); hv = Math.imul(hv, 16777619); }
+    return hv >>> 0;
+  }
+  function drawCoupon(mail, tiers) {
+    var hv = fnv1a("tinhmoc:" + mail.trim().toLowerCase());
+    var total = 0, i;
+    for (i = 0; i < tiers.length; i++) total += (tiers[i].weight || 0);
+    var r = hv % total, acc = 0, picked = tiers[tiers.length - 1];
+    for (i = 0; i < tiers.length; i++) { acc += (tiers[i].weight || 0); if (r < acc) { picked = tiers[i]; break; } }
+    var tail = ("000" + hv.toString(36).toUpperCase()).slice(-4);
+    return { percent: picked.percent, code: "TM" + picked.percent + "-" + tail };
+  }
+
+  function CouponSection(props) {
+    var c = props.config || {}, U = props.ui || {};
+    var tiers = (c.tiers && c.tiers.length) ? c.tiers : [{ percent: 10, weight: 70 }, { percent: 20, weight: 25 }, { percent: 30, weight: 5 }];
+    var a = useState(""), email = a[0], setEmail = a[1];
+    var b = useState(null), got = b[0], setGot = b[1];
+    var d = useState(""), err = d[0], setErr = d[1];
+    var e = useState(false), busy = e[0], setBusy = e[1];
+    var f = useState(""), bot = f[0], setBot = f[1];
+
+    React.useEffect(function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("tm-coupon") || "null");
+        if (saved && saved.code) { setGot(saved); setEmail(saved.email || ""); }
+      } catch (_) {}
+    }, []);
+
+    function submit(ev) {
+      ev.preventDefault();
+      var mail = email.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { setErr(U.bad || "Email chưa đúng định dạng."); return; }
+      if (bot) return; // bẫy bot
+      setErr(""); setBusy(true);
+      var res = drawCoupon(mail, tiers);
+      var payload = { email: mail, code: res.code, percent: res.percent };
+      // Gửi email nhận ưu đãi về Google Sheet (trang "Ưu đãi") — chạy được trên mọi hosting
+      var cfg = window.TINHMOC_CART_CONFIG || {};
+      var body = JSON.stringify({ type: "coupon", email: mail, percent: res.percent, code: res.code,
+        createdAt: new Date().toISOString(), website: bot });
+      function done() {
+        setGot(payload); setBusy(false);
+        try { localStorage.setItem("tm-coupon", JSON.stringify(payload)); } catch (_) {}
+      }
+      (cfg.endpoint ? fetch(cfg.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }) : Promise.resolve())
+        .then(done, done); // mạng lỗi vẫn trả mã cho khách, mã vẫn kiểm chứng được từ email
+    }
+
+    var onDark = { color: "var(--fg-on-dark)" };
+    return h("section", { id: "uu-dai", style: { background: "var(--tm-espresso-700, #2a1a10)", padding: "96px 56px" } },
+      h("div", { style: { maxWidth: 680, margin: "0 auto", textAlign: "center" } },
+        h("div", { style: { fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: "var(--fg-on-dark-2)" } }, c.eyebrow || "Ưu đãi"),
+        h("h2", { style: Object.assign({ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 56, lineHeight: 1.05, margin: "12px 0 16px" }, onDark) }, c.heading || "Mở hộp ưu đãi"),
+        h("p", { style: { fontFamily: "var(--font-serif)", fontSize: 16, lineHeight: 1.7, color: "var(--fg-on-dark-2)", margin: "0 auto 32px", maxWidth: 480 } }, c.intro || ""),
+
+        got
+          ? h("div", null,
+              h("div", { style: Object.assign({ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 72, lineHeight: 1 }, onDark) }, "-" + got.percent + "%"),
+              h("div", { style: { display: "inline-block", marginTop: 20, padding: "14px 28px", border: "1px dashed var(--tm-amber-300, #d8b36a)", fontFamily: "var(--font-mono, monospace)", fontSize: 22, letterSpacing: "0.18em", color: "var(--tm-amber-300, #d8b36a)" } }, got.code),
+              h("p", { style: { fontSize: 13, color: "var(--fg-on-dark-2)", marginTop: 24, lineHeight: 1.7 } }, c.note || ""))
+          : h("form", { onSubmit: submit, name: "uu-dai", style: { display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" } },
+              h("input", {
+                type: "text", name: "bot-field", tabIndex: -1, autoComplete: "off", value: bot,
+                onChange: function (ev) { setBot(ev.target.value); },
+                style: { position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }, "aria-hidden": "true"
+              }),
+              h("input", {
+                type: "email", name: "email", value: email, placeholder: U.placeholder || "Email của bạn", required: true,
+                onChange: function (ev) { setEmail(ev.target.value); },
+                style: { flex: "1 1 280px", maxWidth: 340, background: "transparent", border: 0, borderBottom: "1px solid var(--fg-on-dark)", color: "var(--fg-on-dark)", padding: "12px 2px", fontSize: 15, fontFamily: "var(--font-sans)", outline: 0 }
+              }),
+              h("button", {
+                type: "submit", disabled: busy,
+                style: { background: "var(--tm-amber-300, #d8b36a)", color: "var(--tm-espresso-700, #2a1a10)", border: 0, padding: "14px 30px", fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }
+              }, busy ? (U.busy || "Đang mở…") : (c.button || "Nhận mã"))),
+
+        err && h("p", { style: { color: "var(--tm-amber-300, #d8b36a)", fontSize: 13, marginTop: 14 } }, err)));
+  }
+
+
+
+  // ----- Cửa sổ chi tiết bộ sưu tập: ảnh lướt (tối đa 5), mô tả, thành phần, đặc điểm, hộp tự chọn -----
+  var VND = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 });
+  function money(n) { return VND.format(Math.round(n)); }
+  function asset(f) { return f && f.indexOf("/") === -1 ? ASSETS + f : f; }
+  // Lấy số đầu tiên: "1.000.000₫ – 2.400.000₫" → 1000000
+  function toNumber(v) { if (typeof v === "number") return v; var m = String(v == null ? "" : v).match(/\d[\d.,]*/); return m ? Number(m[0].replace(/[.,]/g, "")) : NaN; }
+
+  function ProductDetail(props) {
+    var p = props.product, en = props.lang === "en", M = props.M || {};
+    function L(vi, eng) { return en ? eng : vi; }
+    // 5 ô ảnh; tên file "" = ô trống, hiện khung "Ảnh sắp cập nhật"
+    var imgs = ((p.gallery && p.gallery.length) ? p.gallery : [p.img]).slice(0, 5).map(function (f) { return f ? asset(f) : ""; });
+    function ph(small) {
+      return h("div", { className: "pd__ph" + (small ? " pd__ph--sm" : "") }, small ? null : h("span", null, L("Ảnh sắp cập nhật", "Photo coming soon")));
+    }
+    var mix = p.mix && p.mix.slots ? p.mix : null;
+    var catalog = props.mixItems || [];
+    var options = mix && mix.items ? catalog.filter(function (it) { return mix.items.indexOf(it.id) !== -1; }) : catalog;
+    var byId = {}; catalog.forEach(function (it) { byId[it.id] = it; });
+
+    var i1 = useState(0), idx = i1[0], setIdx = i1[1];
+    var s1 = useState(function () { return mix ? new Array(mix.slots).fill(null) : []; }), slots = s1[0], setSlots = s1[1];
+    // Dòng nụ & loại (vd. Phúc Trạch: Thanh tẩy không gian / Healing × Loại 1–3)
+    var groups = (p.variants && p.variants.groups) || [];
+    var g1 = useState(0), gi = g1[0], setGi = g1[1];
+    var t1 = useState(null), ti = t1[0], setTi = t1[1];
+    var group = groups[gi] || null, tier = group && ti != null ? group.options[ti] : null;
+    var trackRef = React.useRef(null);
+    var dialogRef = React.useRef(null);
+
+    // khóa cuộn trang nền (kể cả iOS), Esc để đóng, mũi tên để lướt ảnh
+    React.useEffect(function () {
+      if (window.TinhMocCart && window.TinhMocCart.lockScroll) window.TinhMocCart.lockScroll();
+      function onKey(e) {
+        if (e.key === "Escape") props.onClose();
+        else if (e.key === "ArrowRight") go(idxRef.current + 1);
+        else if (e.key === "ArrowLeft") go(idxRef.current - 1);
+      }
+      document.addEventListener("keydown", onKey);
+      if (dialogRef.current) dialogRef.current.focus();
+      return function () {
+        document.removeEventListener("keydown", onKey);
+        if (window.TinhMocCart && window.TinhMocCart.unlockScroll) window.TinhMocCart.unlockScroll();
+      };
+    }, []);
+    var idxRef = React.useRef(0); idxRef.current = idx;
+
+    function go(i) {
+      var t = trackRef.current; if (!t) return;
+      i = Math.max(0, Math.min(imgs.length - 1, i));
+      t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" });
+      setIdx(i);
+    }
+    function onScroll(e) {
+      var t = e.currentTarget, i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+      if (i !== idxRef.current) setIdx(i);
+    }
+
+    // ----- hộp tự chọn -----
+    function put(id) {
+      setSlots(function (cur) { var n = cur.slice(), k = n.indexOf(null); if (k !== -1) n[k] = id; return n; });
+    }
+    function take(k) { setSlots(function (cur) { var n = cur.slice(); n[k] = null; return n; }); }
+    var filled = slots.filter(Boolean);
+    var full = mix ? filled.length === mix.slots : (groups.length ? !!tier : true);
+    var itemsTotal = filled.reduce(function (s, id) { return s + (byId[id] ? Number(byId[id].price) || 0 : 0); }, 0);
+    var boxPrice = mix ? Number(mix.boxPrice) || 0 : 0;
+    var price = mix ? boxPrice + itemsTotal
+      : tier ? Number(tier.price)
+      : group ? Math.min.apply(null, group.options.map(function (o) { return Number(o.price); }))
+      : (toNumber(p.priceValue) || toNumber(p.price));
+
+    function addToCart() {
+      if (!window.TinhMocCart || !full) return;
+      var names = filled.map(function (id) { return byId[id] ? byId[id].name : id; });
+      window.TinhMocCart.add({
+        id: (p.id || p.name) + (tier ? "--" + group.id + "--" + tier.id : ""),
+        name: tier ? p.name + " — " + group.name : p.name,
+        variant: mix ? L("Hộp " + mix.slots + " ô: ", mix.slots + "-slot box: ") + names.join(", ")
+          : tier ? tier.label + " (" + tier.rank + ")" + (group.note ? " · " + group.note : "")
+          : p.tag,
+        price: price,
+        image: imgs[0]
+      });
+      props.onClose();
+    }
+
+    function list(title, arr) {
+      if (!arr || !arr.length) return null;
+      return h("div", null, h("h3", { className: "pd__h" }, title),
+        h("ul", { className: "pd__list" }, arr.map(function (x, i) { return h("li", { key: i }, x); })));
+    }
+
+    var gallery = h("div", { className: "pd__gallery" },
+      h("div", { className: "pd__track", ref: trackRef, onScroll: onScroll, "aria-label": L("Ảnh sản phẩm", "Product photos") },
+        imgs.map(function (src, i) {
+          return h("div", { className: "pd__slide", key: src + i, "aria-hidden": i === idx ? "false" : "true" },
+            src ? h("img", { src: src, alt: p.name + " — " + (i + 1) + "/" + imgs.length, loading: i ? "lazy" : "eager", decoding: "async", draggable: false }) : ph());
+        })),
+      imgs.length > 1 && h("span", { className: "pd__count" }, (idx + 1) + " / " + imgs.length),
+      imgs.length > 1 && h("button", { className: "pd__arrow pd__arrow--prev", onClick: function () { go(idx - 1); }, disabled: idx === 0, "aria-label": L("Ảnh trước", "Previous photo") }, "‹"),
+      imgs.length > 1 && h("button", { className: "pd__arrow pd__arrow--next", onClick: function () { go(idx + 1); }, disabled: idx === imgs.length - 1, "aria-label": L("Ảnh sau", "Next photo") }, "›"),
+      imgs.length > 1 && h("div", { className: "pd__thumbs" }, imgs.map(function (src, i) {
+        return h("button", { key: i, className: "pd__thumb", "aria-current": i === idx ? "true" : "false", "aria-label": L("Xem ảnh ", "Show photo ") + (i + 1), onClick: function () { go(i); } },
+          src ? h("img", { src: src, alt: "", loading: "lazy" }) : ph(true));
+      })),
+      imgs.length > 1 && h("div", { className: "pd__dots", "aria-hidden": "true" }, imgs.map(function (_, i) { return h("span", { key: i, className: i === idx ? "on" : "" }); })));
+
+    var mixBlock = mix && h("div", { className: "pd__mix" },
+      h("div", { className: "pd__mix-head" },
+        h("h3", { className: "pd__h", style: { margin: 0 } }, L("Tự chọn " + mix.slots + " món cho hộp", "Choose " + mix.slots + " pieces")),
+        h("small", null, filled.length + " / " + mix.slots)),
+      h("div", { className: "pd__slots pd__slots--" + mix.slots },
+        slots.map(function (id, k) {
+          var it = id && byId[id];
+          return it
+            ? h("button", { key: k, className: "pd__slot is-filled", onClick: function () { take(k); }, "aria-label": L("Bỏ ", "Remove ") + it.name + L(" khỏi ô ", " from slot ") + (k + 1) },
+                it.img && h("img", { src: asset(it.img), alt: "" }),
+                h("span", { className: "pd__slot-x", "aria-hidden": "true" }, "×"),
+                h("span", { className: "pd__slot-label" }, it.name))
+            : h("div", { key: k, className: "pd__slot", "aria-label": L("Ô trống ", "Empty slot ") + (k + 1) },
+                h("span", { className: "pd__slot-num" }, k + 1), L("Ô trống", "Empty"));
+        })),
+      h("div", { className: "pd__items" }, options.map(function (it) {
+        var count = filled.filter(function (x) { return x === it.id; }).length;
+        return h("button", { key: it.id, className: "pd__item", disabled: full, onClick: function () { put(it.id); } },
+          it.img ? h("img", { src: asset(it.img), alt: "", loading: "lazy" }) : h("span", { className: "pd__ph pd__ph--sm pd__ph--item", "aria-hidden": "true" }),
+          h("span", null, h("strong", null, it.name, count ? h("span", { className: "pd__item-count" }, "×" + count) : null), it.note && h("small", null, it.note)),
+          h("span", { className: "pd__item-price" }, "+ " + money(it.price)));
+      })),
+      h("div", { className: "pd__breakdown" },
+        h("div", null, h("span", null, L("Giá hộp cơ bản", "Base box price")), h("span", null, money(boxPrice))),
+        h("div", null, h("span", null, L("Các món đã chọn", "Selected pieces")), h("span", null, money(itemsTotal)))));
+
+    var variantBlock = groups.length > 0 && h("div", { className: "pd__var" },
+      h("h3", { className: "pd__h" }, L("1. Chọn dòng nụ", "1. Choose a line")),
+      h("div", { className: "pd__lines", role: "radiogroup", "aria-label": L("Dòng nụ", "Line") }, groups.map(function (g, k) {
+        var lo = Math.min.apply(null, g.options.map(function (o) { return Number(o.price); }));
+        var hi = Math.max.apply(null, g.options.map(function (o) { return Number(o.price); }));
+        return h("button", { key: g.id, type: "button", role: "radio", "aria-checked": k === gi ? "true" : "false",
+            className: "pd__line" + (k === gi ? " on" : ""), onClick: function () { if (k !== gi) { setGi(k); setTi(null); } } },
+          h("strong", null, g.name),
+          g.desc && h("span", { className: "pd__line-desc" }, g.desc),
+          h("span", { className: "pd__line-price" }, money(lo) + " – " + money(hi) + (g.note ? " · " + g.note : "")));
+      })),
+      group && h("h3", { className: "pd__h", style: { marginTop: 18 } }, L("2. Chọn loại", "2. Choose a grade")),
+      group && h("div", { className: "pd__tiers", role: "radiogroup", "aria-label": L("Loại", "Grade") }, group.options.map(function (o, k) {
+        return h("button", { key: o.id, type: "button", role: "radio", "aria-checked": k === ti ? "true" : "false",
+            className: "pd__tier" + (k === ti ? " on" : ""), onClick: function () { setTi(k); } },
+          h("span", { className: "pd__tier-name" }, h("strong", null, o.label), o.rank && h("em", null, o.rank)),
+          o.desc && h("span", { className: "pd__tier-desc" }, o.desc),
+          h("span", { className: "pd__tier-price" }, money(o.price)));
+      })),
+      h("p", { className: "pd__var-note" }, L("Loại 1 là hạng cao cấp nhất.", "Grade 1 is the finest.")));
+
+    var info = h("div", { className: "pd__info" },
+      h("div", { className: "pd__eyebrow" }, M.eyebrowNew || L("Bộ sưu tập mới", "New collection")),
+      h("h2", { className: "pd__name", id: "pd-title" }, p.name),
+      p.tag && h("p", { className: "pd__tag" }, p.tag),
+      p.couplet && h("p", { className: "pd__couplet" }, p.couplet),
+      p.description && h("p", { className: "pd__desc" }, p.description),
+      h("div", { className: "pd__cols" },
+        list(L("Thành phần bao gồm", "What's inside"), p.contents),
+        list(L("Đặc điểm", "Highlights"), p.features)),
+      mixBlock,
+      variantBlock,
+      h("div", { className: "pd__buy" },
+        h("div", { className: "pd__price" },
+          h("small", null, mix ? (full ? L("Giá hộp đã chọn", "Your box") : L("Tạm tính", "Subtotal"))
+            : groups.length ? (tier ? tier.label + " · " + group.name : L("Từ", "From")) : L("Giá", "Price")),
+          h("strong", null, (mix || groups.length) ? money(price) : (p.price || money(price)))),
+        h("button", { className: "pd__add", disabled: !full, onClick: addToCart },
+          mix && !full ? L("Chọn thêm " + (mix.slots - filled.length) + " món", "Add " + (mix.slots - filled.length) + " more")
+          : groups.length && !tier ? L("Chọn loại nụ", "Choose a grade")
+          : (M.addToCart || L("Thêm vào giỏ", "Add to cart")))));
+
+    return h("div", { className: "overlay", onClick: props.onClose },
+      h("div", { className: "modal pd", role: "dialog", "aria-modal": "true", "aria-labelledby": "pd-title", tabIndex: -1, ref: dialogRef,
+        onClick: function (e) { e.stopPropagation(); } },
+        h("button", { className: "close", "aria-label": L("Đóng", "Close"), onClick: props.onClose }, "✕"),
+        gallery, info));
+  }
+
+
+  // ----- Hành trình của trầm (nút "Đọc câu chuyện") — các chặng lướt ngang -----
+  function StoryJourney(props) {
+    var en = props.lang === "en", chapters = (props.story && props.story.chapters) || [];
+    function L(vi, eng) { return en ? eng : vi; }
+    var i1 = useState(0), i = i1[0], setI = i1[1];
+    var ref = React.useRef(null), startX = React.useRef(null);
+    React.useEffect(function () {
+      if (window.TinhMocCart && window.TinhMocCart.lockScroll) window.TinhMocCart.lockScroll();
+      function onKey(e) {
+        if (e.key === "Escape") props.onClose();
+        if (e.key === "ArrowRight") setI(function (x) { return Math.min(chapters.length - 1, x + 1); });
+        if (e.key === "ArrowLeft") setI(function (x) { return Math.max(0, x - 1); });
+      }
+      document.addEventListener("keydown", onKey);
+      if (ref.current) ref.current.focus();
+      return function () { document.removeEventListener("keydown", onKey); if (window.TinhMocCart && window.TinhMocCart.unlockScroll) window.TinhMocCart.unlockScroll(); };
+    }, []);
+    if (!chapters.length) return null;
+    var c = chapters[i], last = i === chapters.length - 1;
+    function go(n) { setI(Math.max(0, Math.min(chapters.length - 1, n))); }
+    return h("div", { className: "overlay", onClick: props.onClose },
+      h("div", { className: "modal sj", role: "dialog", "aria-modal": "true", "aria-label": L("Hành trình của trầm", "The journey of agarwood"), tabIndex: -1, ref: ref,
+        onClick: function (e) { e.stopPropagation(); },
+        onTouchStart: function (e) { startX.current = e.touches[0].clientX; },
+        onTouchEnd: function (e) { if (startX.current == null) return; var dx = e.changedTouches[0].clientX - startX.current; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); startX.current = null; } },
+        h("button", { className: "close", "aria-label": L("Đóng", "Close"), onClick: props.onClose }, "✕"),
+        h("div", { className: "sj__media" },
+          chapters.map(function (ch, k) {
+            return h("img", { key: k, src: asset(ch.img), alt: "", className: k === i ? "on" : "", loading: k ? "lazy" : "eager" });
+          })),
+        h("div", { className: "sj__body" },
+          h("div", { className: "pd__eyebrow" }, L("Hành trình của trầm", "The journey of agarwood")),
+          h("ol", { className: "sj__steps" }, chapters.map(function (ch, k) {
+            return h("li", { key: k }, h("button", { className: k === i ? "on" : (k < i ? "done" : ""), "aria-current": k === i ? "step" : undefined, onClick: function () { go(k); }, "aria-label": (k + 1) + ". " + ch.title }, h("span", null, k + 1)));
+          })),
+          h("div", { className: "sj__chapter", key: i, "aria-live": "polite" },
+            h("div", { className: "sj__num" }, (i < 9 ? "0" : "") + (i + 1) + " / " + (chapters.length < 10 ? "0" : "") + chapters.length),
+            h("h2", { className: "sj__title" }, c.title),
+            h("p", { className: "sj__text" }, c.text)),
+          h("div", { className: "sj__nav" },
+            h("button", { className: "sj__btn sj__btn--ghost", onClick: function () { go(i - 1); }, disabled: i === 0 }, L("← Trước", "← Back")),
+            last
+              ? h("button", { className: "sj__btn", onClick: function () { props.onClose(); if (window.tmNav) window.tmNav("collection"); } }, L("Xem bộ sưu tập →", "See the collection →"))
+              : h("button", { className: "sj__btn", onClick: function () { go(i + 1); } }, L("Tiếp →", "Next →"))))));
+  }
+
+  // ----- Tìm quà hợp ý: 3 câu hỏi → gợi ý -----
+  function GiftFinder(props) {
+    var en = props.lang === "en", cfg = props.finder || {}, qs = cfg.questions || [];
+    function L(vi, eng) { return en ? eng : vi; }
+    var s1 = useState(0), step = s1[0], setStep = s1[1];
+    var a1 = useState({}), ans = a1[0], setAns = a1[1];
+    var ref = React.useRef(null);
+    React.useEffect(function () {
+      if (window.TinhMocCart && window.TinhMocCart.lockScroll) window.TinhMocCart.lockScroll();
+      function onKey(e) { if (e.key === "Escape") props.onClose(); }
+      document.addEventListener("keydown", onKey);
+      if (ref.current) ref.current.focus();
+      return function () { document.removeEventListener("keydown", onKey); if (window.TinhMocCart && window.TinhMocCart.unlockScroll) window.TinhMocCart.unlockScroll(); };
+    }, []);
+
+    function pick(q, opt) {
+      var n = Object.assign({}, ans); n[q.id] = opt; setAns(n);
+      setTimeout(function () { setStep(step + 1); }, 180);
+    }
+    // chấm điểm: người nhận +3, dịp +2, hợp ngân sách +3 (lệch ngân sách −2)
+    function results() {
+      var pool = [];
+      (props.products || []).forEach(function (p) { pool.push({ kind: "product", item: p, price: toNumber(p.priceValue) || toNumber(p.price) }); });
+      (props.giftSets || []).forEach(function (g) { pool.push({ kind: "gift", item: g, price: toNumber(g.priceValue) || toNumber(g.price) }); });
+      var b = ans.budget || {};
+      pool.forEach(function (r) {
+        var f = r.item.finder || {}, sc = 0;
+        if (ans.who && (f.who || []).indexOf(ans.who.id) !== -1) sc += 3;
+        if (ans.occasion && (f.occasion || []).indexOf(ans.occasion.id) !== -1) sc += 2;
+        var okMin = b.min == null || r.price >= b.min * 0.85, okMax = b.max == null || r.price <= b.max;
+        sc += (okMin && okMax) ? 3 : -2;
+        r.score = sc;
+      });
+      return pool.sort(function (x, y) { return y.score - x.score || x.price - y.price; }).slice(0, 3);
+    }
+
+    var done = step >= qs.length;
+    var body;
+    if (!done) {
+      var q = qs[step];
+      body = h("div", { className: "gf__q", key: step },
+        h("div", { className: "sj__num" }, L("Câu ", "Question ") + (step + 1) + " / " + qs.length),
+        h("h2", { className: "gf__title" }, q.q),
+        h("div", { className: "gf__opts" }, (q.options || []).map(function (o) {
+          var on = ans[q.id] && ans[q.id].id === o.id;
+          return h("button", { key: o.id, className: "gf__opt" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", onClick: function () { pick(q, o); } }, o.label);
+        })),
+        step > 0 && h("button", { className: "sj__btn sj__btn--ghost gf__back", onClick: function () { setStep(step - 1); } }, L("← Quay lại", "← Back")));
+    } else {
+      var rs = results();
+      body = h("div", { className: "gf__res" },
+        h("div", { className: "sj__num" }, L("Gợi ý cho bạn", "Our suggestions")),
+        h("h2", { className: "gf__title" }, L("Tinh Mộc nghĩ bạn sẽ thích", "We think you'll love")),
+        h("p", { className: "gf__sum" }, [ans.who, ans.occasion, ans.budget].filter(Boolean).map(function (o) { return o.label; }).join(" · ")),
+        h("div", { className: "gf__cards" }, rs.map(function (r, k) {
+          var it = r.item;
+          return h("div", { key: it.id, className: "gf__card" + (k === 0 ? " best" : "") },
+            k === 0 && h("span", { className: "gf__badge" }, L("Hợp nhất", "Best match")),
+            it.img && h("img", { src: it.img, alt: "", loading: "lazy" }),
+            h("div", { className: "gf__info" },
+              h("div", { className: "gf__kind" }, r.kind === "gift" ? (it.tier || L("Bộ quà tặng", "Gift set")) : (it.tag || L("Bộ sưu tập", "Collection"))),
+              h("div", { className: "gf__name" }, (r.kind === "gift" ? L("Hộp quà ", "Gift box ") : "") + it.name),
+              h("div", { className: "gf__price" }, r.kind === "gift" ? L("Từ ", "From ") + it.price : it.price),
+              h("button", { className: "sj__btn", onClick: function () {
+                props.onClose();
+                if (r.kind === "product") props.onOpenProduct(it);
+                else if (window.TinhMocCart) window.TinhMocCart.add({ id: "hop-qua-" + it.id, name: L("Hộp quà ", "Gift box ") + it.name, variant: it.tier, price: it.priceValue || it.price, image: it.img });
+              } }, r.kind === "product" ? L("Xem chi tiết →", "View details →") : L("Thêm vào giỏ", "Add to cart"))));
+        })),
+        h("button", { className: "sj__btn sj__btn--ghost", onClick: function () { setAns({}); setStep(0); } }, L("Chọn lại", "Start over")));
+    }
+    return h("div", { className: "overlay", onClick: props.onClose },
+      h("div", { className: "modal gf", role: "dialog", "aria-modal": "true", "aria-label": L("Tìm quà hợp ý", "Gift finder"), tabIndex: -1, ref: ref, onClick: function (e) { e.stopPropagation(); } },
+        h("button", { className: "close", "aria-label": L("Đóng", "Close"), onClick: props.onClose }, "✕"),
+        h("div", { className: "gf__bar" }, h("span", { style: { width: Math.min(100, (step / Math.max(1, qs.length)) * 100) + "%" } })),
+        h("div", { className: "pd__eyebrow" }, L("Tìm quà hợp ý", "Gift finder")),
+        body));
+  }
+
+  // Dải mời dùng "Tìm quà hợp ý" — đặt giữa Bộ sưu tập và Bộ quà tặng
+  function FinderBand(props) {
+    var en = props.lang === "en";
+    function L(vi, eng) { return en ? eng : vi; }
+    return h("section", { id: "tim-qua", className: "fb" },
+      h("div", { className: "fb__in" },
+        h("svg", { className: "fb__smoke", viewBox: "0 0 120 160", "aria-hidden": "true" },
+          h("path", { d: "M60 150 C60 120 40 110 48 86 C56 62 76 64 70 40 C64 18 50 14 56 4" }),
+          h("path", { d: "M66 150 C68 126 86 118 78 96 C70 74 88 64 84 44" })),
+        h("div", null,
+          h("div", { className: "fb__eyebrow" }, L("Chưa biết chọn gì?", "Not sure what to choose?")),
+          h("h2", { className: "fb__title" }, L("Ba câu hỏi — một món quà hợp ý.", "Three questions — one perfect gift.")),
+          h("p", { className: "fb__text" }, L("Cho Tinh Mộc biết bạn tặng ai, nhân dịp gì và ngân sách khoảng bao nhiêu.", "Tell us who it's for, the occasion and your budget."))),
+        h("button", { className: "fb__btn", onClick: props.onOpen }, L("Tìm quà ngay →", "Find a gift →"))));
+  }
+
+  // ----- Đặt lịch Workshop Ươm → Google Sheet (trang "Workshop") -----
+  // Buổi học sinh tự động từ các khung giờ trong cart-config.js (workshop.slots), tính từ ngày mai.
+  var WS = Object.assign({ slots: [{ day: 6, time: "9:00" }, { day: 0, time: "14:00" }], weeksAhead: 4, maxGuests: 10 },
+    (window.TINHMOC_CART_CONFIG || {}).workshop || {});
+  var DAY_VI = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+  var DAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function upcomingSessions() {
+    var out = [], d = new Date();
+    d.setHours(0, 0, 0, 0);
+    for (var i = 1; i <= WS.weeksAhead * 7; i++) {
+      var day = new Date(d.getTime() + i * 86400000);
+      WS.slots.forEach(function (sl) {
+        if (sl.day !== day.getDay()) return;
+        var dm = pad2(day.getDate()) + "/" + pad2(day.getMonth() + 1);
+        out.push({
+          date: day.getFullYear() + "-" + pad2(day.getMonth() + 1) + "-" + pad2(day.getDate()),
+          vi: DAY_VI[sl.day] + ", " + dm + " · " + sl.time,
+          en: DAY_EN[sl.day] + ", " + dm + " · " + sl.time
+        });
+      });
+    }
+    return out;
+  }
+  var PHONE_RE = /^(?:\+?84|0)(?:[35789]\d{8}|2\d{9})$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function WorkshopForm(props) {
+    var M = props.M || {}, en = props.lang === "en";
+    function L(vi, eng) { return en ? eng : vi; }
+    var sessions = React.useMemo(upcomingSessions, []);
+    var st = useState({ fullName: "", phone: "", email: "", zalo: true, session: 0, guests: 1, note: "", website: "" });
+    var f = st[0], setF = st[1];
+    var e1 = useState({}), errs = e1[0], setErrs = e1[1];
+    var b1 = useState(false), busy = b1[0], setBusy = b1[1];
+    var d1 = useState(null), done = d1[0], setDone = d1[1];
+    var s1 = useState(""), serverErr = s1[0], setServerErr = s1[1];
+    function set(k) {
+      return function (ev) {
+        var v = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value;
+        setF(function (o) { var n = Object.assign({}, o); n[k] = v; return n; });
+        // gõ lại thì bỏ dòng báo lỗi của ô đó
+        if (errs[k]) setErrs(function (o) { var n = Object.assign({}, o); delete n[k]; return n; });
+      };
+    }
+
+    var label = Object.assign({}, eyebrow, { letterSpacing: "0.18em", display: "block", marginTop: 14 });
+    var input = Object.assign({}, field, { width: "100%", boxSizing: "border-box", fontSize: 16, fontFamily: "var(--font-sans)", color: "var(--fg1)", borderRadius: 0 });
+    var errStyle = { color: "var(--tm-clay-600)", fontSize: 12, marginTop: 4 };
+
+    function validate() {
+      var e = {};
+      if (f.fullName.trim().length < 2) e.fullName = L("Vui lòng nhập họ tên.", "Please enter your name.");
+      if (!PHONE_RE.test(f.phone.replace(/[\s.\-()]/g, ""))) e.phone = L("Số điện thoại chưa đúng (vd: 0901 234 567).", "Please enter a valid Vietnamese phone number.");
+      if (f.email.trim() && !EMAIL_RE.test(f.email.trim())) e.email = L("Email chưa đúng định dạng.", "Please enter a valid email.");
+      var g = Number(f.guests);
+      if (!(g >= 1 && g <= WS.maxGuests)) e.guests = L("Từ 1 đến " + WS.maxGuests + " người.", "Between 1 and " + WS.maxGuests + " people.");
+      if (!sessions.length) e.session = L("Hiện chưa có buổi trống.", "No sessions available.");
+      setErrs(e);
+      return !Object.keys(e).length;
+    }
+
+    function submit(ev) {
+      ev.preventDefault();
+      setServerErr("");
+      if (!validate()) return;
+      var cfg = window.TINHMOC_CART_CONFIG || {};
+      if (!cfg.endpoint) { setServerErr(L("Chưa cấu hình nơi nhận lịch đặt.", "Booking endpoint is not configured.")); return; }
+      var sess = sessions[f.session] || sessions[0];
+      var now = new Date();
+      var phone = f.phone.replace(/[\s.\-()]/g, "");
+      var payload = {
+        type: "workshop",
+        code: "WS" + String(now.getFullYear()).slice(2) + pad2(now.getMonth() + 1) + pad2(now.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        fullName: f.fullName.trim(), phone: phone, email: f.email.trim(), zalo: f.zalo ? phone : "",
+        sessionLabel: sess.vi, date: sess.date, guests: Number(f.guests), note: f.note.trim(),
+        website: f.website, createdAt: now.toISOString()
+      };
+      setBusy(true);
+      // text/plain: Google Apps Script không hỗ trợ preflight CORS
+      fetch(cfg.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function (txt) {
+          var res = null; try { res = JSON.parse(txt); } catch (_) {}
+          if (res && res.ok === false) throw new Error(res.error || "rejected");
+          setDone({ code: payload.code, session: en ? sess.en : sess.vi, phone: phone, guests: payload.guests });
+        })
+        .catch(function (err) {
+          var m = String(err && err.message || "");
+          // Lỗi kiểm tra dữ liệu từ máy chủ (vd. số điện thoại) thì hiện nguyên văn; còn lại mời đặt qua Zalo
+          var known = /điện thoại|họ và tên|email|số người/i.test(m);
+          setServerErr(known ? m : L("Chưa gửi được lịch đặt qua website. Bạn có thể đặt nhanh qua Zalo hoặc gọi " + (cfg.hotline || "Tinh Mộc") + ".",
+            "We couldn't send your booking online. Please book via Zalo or call " + (cfg.hotline || "us") + "."));
+        })
+        .then(function () { setBusy(false); });
+    }
+
+    var head = [
+      h("div", { key: "e", style: eyebrow }, M.wsLabel || "Workshop"),
+      h("div", { key: "t", style: { fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 72, lineHeight: 1, margin: "6px 0 24px", color: "var(--fg1)" } }, M.wsTitle || "Ươm")
+    ];
+
+    if (done) {
+      return h(React.Fragment, null, head,
+        h("div", { role: "status", style: { fontFamily: "var(--font-serif)", fontSize: 16, lineHeight: 1.7, color: "var(--fg1)" } },
+          h("p", { style: { fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 30, margin: "0 0 12px" } }, L("Đã nhận lịch đặt", "Booking received")),
+          h("p", { style: { margin: "0 0 6px" } }, L("Mã đặt lịch: ", "Booking code: "), h("strong", { style: { letterSpacing: "0.06em" } }, done.code)),
+          h("p", { style: { margin: "0 0 6px" } }, L("Buổi: ", "Session: "), done.session, " · ", done.guests, L(" người", done.guests > 1 ? " people" : " person")),
+          h("p", { style: { margin: 0, color: "var(--fg2)" } }, L("Tinh Mộc sẽ gọi xác nhận tới số " + done.phone + ".", "Tinh Mộc will call " + done.phone + " to confirm."))));
+    }
+
+    function err(k) { return errs[k] ? h("div", { id: "ws-err-" + k, style: errStyle }, errs[k]) : null; }
+    function aria(k) { return errs[k] ? { "aria-invalid": "true", "aria-describedby": "ws-err-" + k } : {}; }
+
+    return h("form", { onSubmit: submit, noValidate: true }, head,
+      h("input", { type: "text", name: "website", value: f.website, onChange: set("website"), tabIndex: -1, autoComplete: "off", "aria-hidden": "true",
+        style: { position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 } }),
+      h("label", { htmlFor: "ws-name", style: Object.assign({}, label, { marginTop: 0 }) }, M.name || "Họ tên"),
+      h("input", Object.assign({ id: "ws-name", style: input, value: f.fullName, onChange: set("fullName"), autoComplete: "name" }, aria("fullName"))), err("fullName"),
+      h("label", { htmlFor: "ws-phone", style: label }, L("Số điện thoại", "Phone number")),
+      h("input", Object.assign({ id: "ws-phone", type: "tel", inputMode: "tel", style: input, value: f.phone, onChange: set("phone"), autoComplete: "tel", placeholder: "0901 234 567" }, aria("phone"))), err("phone"),
+      h("label", { style: { display: "flex", gap: 8, alignItems: "center", marginTop: 10, fontSize: 13, color: "var(--fg2)", cursor: "pointer" } },
+        h("input", { type: "checkbox", checked: f.zalo, onChange: set("zalo"), style: { width: 18, height: 18, accentColor: "var(--tm-espresso-600)" } }),
+        L("Liên hệ qua Zalo bằng số này", "Contact me on Zalo with this number")),
+      h("label", { htmlFor: "ws-email", style: label }, L("Email (không bắt buộc)", "Email (optional)")),
+      h("input", Object.assign({ id: "ws-email", type: "email", inputMode: "email", style: input, value: f.email, onChange: set("email"), autoComplete: "email" }, aria("email"))), err("email"),
+      h("div", { style: { display: "grid", gridTemplateColumns: "2fr 1fr", gap: 16 } },
+        h("div", null,
+          h("label", { htmlFor: "ws-session", style: label }, M.date || "Ngày tham dự"),
+          h("select", { id: "ws-session", style: input, value: f.session, onChange: set("session") },
+            sessions.map(function (x, i) { return h("option", { key: x.date + x.vi, value: i }, en ? x.en : x.vi); })), err("session")),
+        h("div", null,
+          h("label", { htmlFor: "ws-guests", style: label }, L("Số người", "Guests")),
+          h("input", Object.assign({ id: "ws-guests", type: "number", inputMode: "numeric", min: 1, max: WS.maxGuests, style: input, value: f.guests, onChange: set("guests") }, aria("guests"))), err("guests"))),
+      h("label", { htmlFor: "ws-note", style: label }, L("Ghi chú", "Notes")),
+      h("textarea", { id: "ws-note", rows: 2, style: Object.assign({}, input, { resize: "vertical" }), value: f.note, onChange: set("note"),
+        placeholder: L("Đi cùng trẻ nhỏ, cần xuất hóa đơn…", "Coming with kids, need an invoice…") }),
+      serverErr && h("p", { role: "alert", style: Object.assign({}, errStyle, { fontSize: 13, marginTop: 16 }) }, serverErr),
+      serverErr && (window.TINHMOC_CART_CONFIG || {}).zalo && h("a", {
+        href: "https://zalo.me/" + String(window.TINHMOC_CART_CONFIG.zalo).replace(/\D/g, ""), target: "_blank", rel: "noopener",
+        style: Object.assign({ display: "block", marginTop: 12, padding: "13px 20px", textAlign: "center", textDecoration: "none", background: "transparent", color: "var(--fg1)", border: "1px solid var(--border-strong)" }, { fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase" })
+      }, L("Đặt lịch qua Zalo", "Book via Zalo")),
+      h("button", { type: "submit", disabled: busy, style: Object.assign({ marginTop: 28, padding: "14px 28px", width: "100%", minHeight: 48, opacity: busy ? 0.6 : 1 }, btn) },
+        busy ? L("Đang gửi…", "Sending…") : (M.book || "Đặt lịch Ươm")));
+  }
+
+  function App(props) {
+    var data = props.data, M = (data.ui || {}).modal || {};
+    var m = useState(null), modal = m[0], setModal = m[1];
+    var s = useState(null), selected = s[0], setSelected = s[1];
+    function nav(view) {
+      if (view === "lang") { if (props.onLang) props.onLang(); return; }
+      if (view === "workshop") setModal("workshop");
+      else if (view === "collection") { var c = document.getElementById("collection"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (view === "story") { var st = document.getElementById("story"); if (st) st.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (view === "contact") { var ft = document.querySelector("#app > footer"); if (ft) ft.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (view === "gifts") { var g = document.getElementById("gift-sets"); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (view === "services") { var v = document.getElementById("services"); if (v) v.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (view === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function stop(e) { e.stopPropagation(); }
+    function scrollToId(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    // Điều hướng chung cho bundle & footer: window.tmNav("collection" | "gifts" | "story" | "workshop" | "finder" | "top" | "product:<id>")
+    window.tmNav = function (a) {
+      if (a === "story") setModal("story");
+      else if (a === "workshop") setModal("workshop");
+      else if (a === "finder") setModal("finder");
+      else if (a === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (a === "gifts") scrollToId("gift-sets");
+      else if (a === "collection") scrollToId("collection");
+      else if (a && a.indexOf("product:") === 0) {
+        var id = a.slice(8), pr = (data.products || []).filter(function (x) { return x.id === id; })[0];
+        if (pr) setSelected(pr);
+      }
+    };
+    React.useEffect(function () {
+      // Link chia sẻ: moctinh.netlify.app/#tim-qua, #hanh-trinh, #workshop, #dac-ma …
+      var map = { "#tim-qua": "finder", "#hanh-trinh": "story", "#workshop": "workshop" };
+      function fromHash() {
+        var hs = decodeURIComponent(location.hash || "");
+        if (map[hs]) window.tmNav(map[hs]);
+        else if (hs.length > 1 && (data.products || []).some(function (x) { return "#" + x.id === hs; })) window.tmNav("product:" + hs.slice(1));
+      }
+      fromHash();
+      window.addEventListener("hashchange", fromHash);
+      return function () { window.removeEventListener("hashchange", fromHash); };
+    }, []);
+    function closeModal() {
+      setModal(null);
+      if (/^#(tim-qua|hanh-trinh|workshop)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    }
+    return h(React.Fragment, null,
+      h(NS.Header, { onNav: nav, lang: props.lang }),
+      h(NS.LandingHero, { onCTA: nav }),
+      h(NS.CollectionGrid, { onSelect: setSelected, items: data.products }),
+      h(FinderBand, { lang: props.lang, onOpen: function () { setModal("finder"); } }),
+      h(NS.GiftSetsList, { items: data.giftSets }),
+      h(NS.PhilosophyBlock),
+      h(ServicesSection, { items: data.services, onCTA: nav, ui: (data.ui || {}).services }),
+      h(NS.StorySection, { story: data.story }),
+      h(CouponSection, { config: data.coupon, ui: (data.ui || {}).form }),
+      h(NS.Footer, { contact: data.contact }),
+      modal === "story" && h(StoryJourney, { story: data.story, lang: props.lang, onClose: closeModal }),
+      modal === "finder" && h(GiftFinder, { finder: data.finder, products: data.products, giftSets: data.giftSets, lang: props.lang, onClose: closeModal,
+        onOpenProduct: function (p) { setSelected(p); } }),
+      selected && h(ProductDetail, { product: selected, mixItems: data.mixItems, lang: props.lang, M: M, onClose: function () { setSelected(null); } }),
+      modal === "workshop" && h("div", { className: "overlay", onClick: closeModal },
+        h("div", { className: "modal", onClick: stop },
+          h("button", { className: "close", "aria-label": props.lang === "en" ? "Close" : "Đóng", onClick: closeModal }, "✕"),
+          h(WorkshopForm, { M: M, lang: props.lang }))));
+  }
+
+  var root = document.getElementById("app");
+  var errs = (NS.__errors || []);
+  if (!NS.Header) { root.textContent = "Không nạp được bundle component. " + errs.join("; "); return; }
+
+  function Root(props) {
+    var raw = props.raw;
+    var ls = useState(function () {
+      try { return localStorage.getItem("tm-lang") === "en" ? "en" : "vi"; } catch (_) { return "vi"; }
+    });
+    var lang = ls[0], setLang = ls[1];
+    LANG = lang;                                              // bộ chặn đọc biến này khi render
+    DICT = (lang === "en" && raw.i18n_en) ? raw.i18n_en : {};
+    React.useEffect(function () {
+      try { localStorage.setItem("tm-lang", lang); } catch (_) {}
+      document.documentElement.lang = lang;
+      var meta = localize((raw.ui || {}).meta || {}, lang);
+      if (meta.title) document.title = meta.title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md && meta.description) md.setAttribute("content", meta.description);
+    }, [lang]);
+    var d = React.useMemo(function () { return localize(raw, lang); }, [raw, lang]);
+    return h(App, {
+      lang: lang,
+      onLang: function () { setLang(lang === "vi" ? "en" : "vi"); },
+      data: {
+        products: withImg(d.products),
+        giftSets: withImg(d.giftSets),
+        services: withImg(d.services),
+        story: d.story || {},
+        contact: d.contact || {},
+        coupon: d.coupon || {},
+        mixItems: d.mixItems || [],
+        finder: d.finder || {},
+        ui: d.ui || {}
+      }
+    });
+  }
+  function start(raw) { ReactDOM.createRoot(root).render(h(Root, { raw: raw || {} })); }
+  fetch("data.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(start)
+    .catch(function (e) {
+      // data.json hỏng hoặc thiếu: dựng bằng dữ liệu dự phòng trong bundle
+      console.error("Không đọc được data.json:", e);
+      start({});
+    });
+})();
+</script>
+</body>
+</html>

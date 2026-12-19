@@ -1,0 +1,1011 @@
+{
+  "_huongdan": "Mỗi trường chữ có dạng {vi, en}. Thêm sản phẩm: copy một khối trong products, sửa cả hai ngôn ngữ, bỏ ảnh vào assets/web/ rồi điền tên file vào img. Ảnh vuông 1000x1000, JPG 85-150 KB. Tên riêng (Đắc Mã, Nếp nhỏ...) giữ tiếng Việt ở cả hai bản.",
+  "products": [
+    {
+      "id": "dac-ma",
+      "name": "Đắc Mã",
+      "img": "product-dac-ma.jpg",
+      "tag": {
+        "vi": "Khởi đầu thuận vận",
+        "en": "A fortunate start"
+      },
+      "couplet": {
+        "vi": "Khởi đầu thuận vận,\nBước đầu đã đúng duyên.",
+        "en": "A fortunate start —\nthe first step already right."
+      },
+      "price": {
+        "vi": "189.000₫",
+        "en": "189,000₫"
+      },
+      "gallery": [
+        "product-dac-ma.jpg",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": {
+        "vi": "Đắc Mã mở đầu bộ Linh Thú — món quà cho một khởi đầu thuận vận.",
+        "en": "Đắc Mã opens the Linh Thú collection — a gift for a fortunate start."
+      },
+      "contents": [
+        {
+          "vi": "Hũ 20 nụ trầm Đắc Mã",
+          "en": "Jar of 20 Đắc Mã incense cones"
+        },
+        {
+          "vi": "Thiệp viết tay",
+          "en": "Handwritten card"
+        }
+      ],
+      "features": [
+        {
+          "vi": "Trầm Việt tự nhiên, không hóa chất",
+          "en": "Natural Vietnamese agarwood, no chemicals"
+        },
+        {
+          "vi": "Hương ngọt ấm, lưu lâu",
+          "en": "Warm, sweet, long-lasting scent"
+        }
+      ],
+      "_mau": true,
+      "finder": {
+        "who": [
+          "ban-be",
+          "ban-than"
+        ],
+        "occasion": [
+          "sinh-nhat",
+          "thu-gian",
+          "tet"
+        ]
+      }
+    },
+    {
+      "id": "phuc-trach",
+      "name": "Phúc Trạch",
+      "img": "product-phuc-trach.jpg",
+      "tag": {
+        "vi": "Hương giữ nếp nhà",
+        "en": "Scent keeps the household"
+      },
+      "couplet": {
+        "vi": "Hương giữ nếp nhà —\nNếp nhà giữ phúc.",
+        "en": "Scent keeps the household —\nthe household keeps its blessing."
+      },
+      "price": {
+        "vi": "550.000₫ – 2.500.000₫",
+        "en": "550,000₫ – 2,500,000₫"
+      },
+      "gallery": [
+        "product-phuc-trach.jpg",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": {
+        "vi": "Phúc Trạch — hương giữ nếp nhà.",
+        "en": "Phúc Trạch — a scent that keeps the household."
+      },
+      "contents": [
+        {
+          "vi": "Hũ 20 nụ trầm Phúc Trạch — dòng & loại tùy chọn",
+          "en": "Jar of 20 Phúc Trạch cones — line & grade of your choice"
+        },
+        {
+          "vi": "Thiệp viết tay",
+          "en": "Handwritten card"
+        }
+      ],
+      "features": [
+        {
+          "vi": "2 dòng: Thanh tẩy không gian & Healing",
+          "en": "2 lines: Space-cleansing & Healing"
+        },
+        {
+          "vi": "3 loại mỗi dòng — Loại 1 cao cấp nhất",
+          "en": "3 grades per line — Grade 1 is the finest"
+        }
+      ],
+      "_mau": true,
+      "finder": {
+        "who": [
+          "bo-me",
+          "ban-be"
+        ],
+        "occasion": [
+          "tan-gia",
+          "tet",
+          "thu-gian"
+        ]
+      },
+      "priceValue": 550000,
+      "variants": {
+        "_huongdan": "Dòng nụ & loại trong cửa sổ chi tiết. Loại 1 = hạng cao cấp nhất. Sửa giá ở price (VND).",
+        "groups": [
+          {
+            "id": "thanh-tay-khong-gian",
+            "name": {
+              "vi": "Nụ trầm Thanh tẩy không gian",
+              "en": "Space-cleansing incense cones"
+            },
+            "desc": {
+              "vi": "Xông để làm sạch và làm thơm không gian sống.",
+              "en": "Burn to cleanse and scent your living space."
+            },
+            "note": {
+              "vi": "Hũ 20 nụ",
+              "en": "Jar of 20 cones"
+            },
+            "options": [
+              {
+                "id": "loai-1",
+                "label": {
+                  "vi": "Loại 1",
+                  "en": "Grade 1"
+                },
+                "rank": {
+                  "vi": "Cao cấp nhất",
+                  "en": "Finest"
+                },
+                "desc": {
+                  "vi": "Hạng cao cấp nhất của dòng — trầm chọn lọc kỹ nhất.",
+                  "en": "The finest grade of the line — the most carefully selected agarwood."
+                },
+                "price": 750000
+              },
+              {
+                "id": "loai-2",
+                "label": {
+                  "vi": "Loại 2",
+                  "en": "Grade 2"
+                },
+                "rank": {
+                  "vi": "Thượng hạng",
+                  "en": "Premium"
+                },
+                "desc": {
+                  "vi": "Hạng giữa — cân bằng giữa hương và giá.",
+                  "en": "The middle grade — a balance of scent and price."
+                },
+                "price": 650000
+              },
+              {
+                "id": "loai-3",
+                "label": {
+                  "vi": "Loại 3",
+                  "en": "Grade 3"
+                },
+                "rank": {
+                  "vi": "Tiêu chuẩn",
+                  "en": "Standard"
+                },
+                "desc": {
+                  "vi": "Hạng tiêu chuẩn — phù hợp dùng hằng ngày.",
+                  "en": "The standard grade — made for everyday use."
+                },
+                "price": 550000
+              }
+            ]
+          },
+          {
+            "id": "healing",
+            "name": {
+              "vi": "Nụ trầm Healing",
+              "en": "Healing incense cones"
+            },
+            "desc": {
+              "vi": "Dòng nụ trầm dành cho sức khỏe, thư giãn và chữa lành.",
+              "en": "A line for wellbeing, rest and healing."
+            },
+            "note": {
+              "vi": "Hũ 20 nụ",
+              "en": "Jar of 20 cones"
+            },
+            "options": [
+              {
+                "id": "loai-1",
+                "label": {
+                  "vi": "Loại 1",
+                  "en": "Grade 1"
+                },
+                "rank": {
+                  "vi": "Cao cấp nhất",
+                  "en": "Finest"
+                },
+                "desc": {
+                  "vi": "Hạng cao cấp nhất của dòng — trầm chọn lọc kỹ nhất.",
+                  "en": "The finest grade of the line — the most carefully selected agarwood."
+                },
+                "price": 2500000
+              },
+              {
+                "id": "loai-2",
+                "label": {
+                  "vi": "Loại 2",
+                  "en": "Grade 2"
+                },
+                "rank": {
+                  "vi": "Thượng hạng",
+                  "en": "Premium"
+                },
+                "desc": {
+                  "vi": "Hạng giữa — cân bằng giữa hương và giá.",
+                  "en": "The middle grade — a balance of scent and price."
+                },
+                "price": 1500000
+              },
+              {
+                "id": "loai-3",
+                "label": {
+                  "vi": "Loại 3",
+                  "en": "Grade 3"
+                },
+                "rank": {
+                  "vi": "Tiêu chuẩn",
+                  "en": "Standard"
+                },
+                "desc": {
+                  "vi": "Hạng tiêu chuẩn — phù hợp dùng hằng ngày.",
+                  "en": "The standard grade — made for everyday use."
+                },
+                "price": 1000000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nha-loc",
+      "name": "Nhã Lộc",
+      "img": "product-nha-loc.jpg",
+      "tag": {
+        "vi": "Lộc đến nhẹ nhàng",
+        "en": "Fortune, arriving softly"
+      },
+      "couplet": {
+        "vi": "Lộc đến nhẹ nhàng,\nkhông phô trương.",
+        "en": "Fortune arrives softly,\nwithout display."
+      },
+      "price": {
+        "vi": "1.500.000₫ – 2.500.000₫",
+        "en": "1,500,000₫ – 2,500,000₫"
+      },
+      "gallery": [
+        "product-nha-loc.jpg",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": {
+        "vi": "Nhã Lộc — lộc đến nhẹ nhàng, không phô trương. Hộp quà 2 ô: chọn hai món trầm bạn muốn gửi trao.",
+        "en": "Nhã Lộc — fortune that arrives softly. A two-slot gift box: choose the two pieces you wish to give."
+      },
+      "contents": [
+        {
+          "vi": "Hộp quà Nhã Lộc in họa tiết Linh Thú",
+          "en": "Nhã Lộc box with Linh Thú artwork"
+        },
+        {
+          "vi": "2 món trầm tự chọn",
+          "en": "2 agarwood pieces of your choice"
+        },
+        {
+          "vi": "Thiệp viết tay & lụa gói",
+          "en": "Handwritten card & silk wrap"
+        }
+      ],
+      "features": [
+        {
+          "vi": "Tự chọn món theo người nhận",
+          "en": "Curate the pieces for your recipient"
+        },
+        {
+          "vi": "Giá hộp thay đổi theo món đã chọn",
+          "en": "Box price follows your selection"
+        }
+      ],
+      "mix": {
+        "slots": 2,
+        "boxPrice": 1140000
+      },
+      "_mau": true,
+      "finder": {
+        "who": [
+          "ban-be",
+          "doi-tac",
+          "bo-me"
+        ],
+        "occasion": [
+          "sinh-nhat",
+          "tet",
+          "khai-truong"
+        ]
+      },
+      "priceValue": 1500000
+    },
+    {
+      "id": "duong-phuc",
+      "name": "Dưỡng Phúc",
+      "img": "product-duong-phuc.jpg",
+      "tag": {
+        "vi": "Bền vận lâu dài",
+        "en": "Fortune that lasts"
+      },
+      "couplet": {
+        "vi": "Dưỡng hương — dưỡng phúc,\nbền vận lâu dài.",
+        "en": "Tend the scent — tend the blessing,\nfortune that lasts."
+      },
+      "price": {
+        "vi": "2.500.000₫ – 5.000.000₫",
+        "en": "2,500,000₫ – 5,000,000₫"
+      },
+      "gallery": [
+        "product-duong-phuc.jpg",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": {
+        "vi": "Dưỡng Phúc — dưỡng hương, dưỡng phúc, bền vận lâu dài. Hộp quà 4 ô mở nắp với tranh Linh Thú dựng nổi.",
+        "en": "Dưỡng Phúc — tend the scent, tend the blessing. A four-slot pop-up box with Linh Thú artwork."
+      },
+      "contents": [
+        {
+          "vi": "Hộp quà Dưỡng Phúc mở nắp, tranh dựng nổi",
+          "en": "Dưỡng Phúc pop-up gift box"
+        },
+        {
+          "vi": "4 món trầm tự chọn",
+          "en": "4 agarwood pieces of your choice"
+        },
+        {
+          "vi": "Thiệp song ngữ VN/EN",
+          "en": "Bilingual VN/EN card"
+        }
+      ],
+      "features": [
+        {
+          "vi": "Tự chọn 4 món theo người nhận",
+          "en": "Curate 4 pieces for your recipient"
+        },
+        {
+          "vi": "Phù hợp quà Tết, quà doanh nghiệp",
+          "en": "Ideal for Tết and corporate gifting"
+        }
+      ],
+      "mix": {
+        "slots": 4,
+        "boxPrice": 1780000
+      },
+      "_mau": true,
+      "finder": {
+        "who": [
+          "doi-tac",
+          "bo-me"
+        ],
+        "occasion": [
+          "tet",
+          "khai-truong",
+          "tan-gia"
+        ]
+      },
+      "priceValue": 2500000
+    }
+  ],
+  "giftSets": [
+    {
+      "id": "co-ban",
+      "name": "Nếp nhỏ",
+      "img": "product-flatlay-standard.jpg",
+      "accent": "var(--tm-olive-500)",
+      "tier": {
+        "vi": "Hộp Cơ Bản",
+        "en": "Essential Box"
+      },
+      "couplet": {
+        "vi": "Một nụ cho buổi sớm,\nmột nén cho buổi chiều.",
+        "en": "A cone for the morning,\na stick for the evening."
+      },
+      "contents": [
+        {
+          "vi": "1 hũ 20 nụ trầm Đắc Mã",
+          "en": "1 jar of 20 Đắc Mã incense cones"
+        },
+        {
+          "vi": "Thiệp viết tay",
+          "en": "Handwritten card"
+        }
+      ],
+      "price": {
+        "vi": "1.268.000₫",
+        "en": "1,268,000₫"
+      },
+      "finder": {
+        "who": [
+          "ban-be",
+          "ban-than"
+        ],
+        "occasion": [
+          "sinh-nhat",
+          "thu-gian"
+        ]
+      }
+    },
+    {
+      "id": "thanh-lich",
+      "name": "Nếp nhà",
+      "img": "product-flatlay-premium.jpg",
+      "accent": "var(--tm-olive-700)",
+      "featured": true,
+      "tier": {
+        "vi": "Hộp Thanh Lịch",
+        "en": "Refined Box"
+      },
+      "couplet": {
+        "vi": "Hương giữ nếp nhà —\nNếp nhà giữ phúc.",
+        "en": "Scent keeps the household —\nthe household keeps its blessing."
+      },
+      "contents": [
+        {
+          "vi": "1 hũ 20 nụ trầm Phúc Trạch",
+          "en": "1 jar of 20 Phúc Trạch incense cones"
+        },
+        {
+          "vi": "1 bó nhang trầm 10cm",
+          "en": "1 bundle of 10cm incense sticks"
+        },
+        {
+          "vi": "1 đế gỗ mun",
+          "en": "1 ebony holder"
+        },
+        {
+          "vi": "Thiệp song ngữ VN/EN",
+          "en": "Bilingual card, VN/EN"
+        }
+      ],
+      "price": {
+        "vi": "3.300.000₫",
+        "en": "3,300,000₫"
+      },
+      "finder": {
+        "who": [
+          "bo-me",
+          "doi-tac"
+        ],
+        "occasion": [
+          "tet",
+          "tan-gia",
+          "khai-truong"
+        ]
+      }
+    },
+    {
+      "id": "di-san",
+      "name": "Nếp phúc",
+      "img": "tet-2026.jpg",
+      "accent": "var(--tm-espresso-700)",
+      "tier": {
+        "vi": "Hộp Di Sản",
+        "en": "Heritage Box"
+      },
+      "couplet": {
+        "vi": "Dưỡng hương — dưỡng phúc,\nbền vận lâu dài.",
+        "en": "Tend the scent — tend the blessing,\nfortune that lasts."
+      },
+      "contents": [
+        {
+          "vi": "Hũ 20 nụ trầm Dưỡng Phúc",
+          "en": "Jar of 20 Dưỡng Phúc incense cones"
+        },
+        {
+          "vi": "Nhang trầm dài 21cm",
+          "en": "21cm incense sticks"
+        },
+        {
+          "vi": "Vòng trầm đeo tay",
+          "en": "Agarwood bracelet"
+        },
+        {
+          "vi": "Sách nhỏ về trầm Việt",
+          "en": "A small book on Vietnamese agarwood"
+        }
+      ],
+      "price": {
+        "vi": "2.300.000₫",
+        "en": "2,300,000₫"
+      },
+      "finder": {
+        "who": [
+          "bo-me",
+          "doi-tac"
+        ],
+        "occasion": [
+          "tet",
+          "tan-gia"
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "uom",
+      "name": "Ươm",
+      "img": "workshop-uom.jpg",
+      "action": "workshop",
+      "tag": {
+        "vi": "Workshop hàng tuần",
+        "en": "Weekly workshop"
+      },
+      "desc": {
+        "vi": "Thứ 7 & Chủ nhật, 9:00 – 21:00. Tự tay ươm nụ trầm và nghe câu chuyện trầm Việt.",
+        "en": "Saturdays & Sundays, 9:00 – 21:00. Shape your own incense cones and hear the story of Vietnamese agarwood."
+      },
+      "cta": {
+        "vi": "Đặt lịch Ươm",
+        "en": "Book a session"
+      }
+    }
+  ],
+  "story": {
+    "eyebrow": {
+      "vi": "Nếp · Di sản",
+      "en": "Nếp · Heritage"
+    },
+    "heading": {
+      "vi": "Từ nếp nhà Việt đến nếp sống hôm nay.",
+      "en": "From the Vietnamese household to the way we live now."
+    },
+    "body": {
+      "vi": "Trầm không mọc sẵn trong cây — nó thành hình nơi vết thương. Dó bầu dồn nhựa về chỗ đau suốt mười mấy năm, cho đến khi tổn thương hóa thành hương. Tinh Mộc chỉ giữ lại phần ấy — một nụ, một nén, một chiếc vòng.",
+      "en": "Agarwood does not grow ready-made — it forms where the tree is wounded. For a decade and more the dó bầu draws resin to the hurt, until the wound turns into scent. Tinh Mộc keeps only that part — a cone, a stick, a bracelet."
+    },
+    "cta": {
+      "vi": "Đọc câu chuyện →",
+      "en": "Read the story →"
+    },
+    "chapters": [
+      {
+        "title": {
+          "vi": "Cây dó bầu",
+          "en": "The dó bầu tree"
+        },
+        "text": {
+          "vi": "Dó bầu mọc trên những triền rừng miền Trung Việt Nam. Thân gỗ nhạt màu, chưa mang mùi hương nào.",
+          "en": "Dó bầu grows on the forested slopes of central Vietnam. Its pale wood carries no scent yet."
+        },
+        "img": "photo-temple-roof.jpg"
+      },
+      {
+        "title": {
+          "vi": "Vết thương",
+          "en": "The wound"
+        },
+        "text": {
+          "vi": "Khi thân cây bị tổn thương, dó bầu tiết nhựa dồn về chỗ đau để tự chữa lành.",
+          "en": "When the trunk is wounded, the tree draws resin to the hurt to heal itself."
+        },
+        "img": "illustration-linh-thu.png"
+      },
+      {
+        "title": {
+          "vi": "Tích hương",
+          "en": "Gathering scent"
+        },
+        "text": {
+          "vi": "Suốt mười mấy năm, nhựa thấm dần vào thớ gỗ. Gỗ sẫm lại, và bắt đầu thơm.",
+          "en": "Over a decade and more, resin seeps into the grain. The wood darkens — and begins to smell sweet."
+        },
+        "img": "product-flatlay-premium.jpg"
+      },
+      {
+        "title": {
+          "vi": "Chọn trầm",
+          "en": "Selecting"
+        },
+        "text": {
+          "vi": "Người thợ tách riêng phần gỗ đã kết trầm, chỉ giữ lại phần thơm nhất.",
+          "en": "Craftspeople separate the resinous wood, keeping only the most fragrant part."
+        },
+        "img": "product-dac-ma.jpg"
+      },
+      {
+        "title": {
+          "vi": "Chế tác",
+          "en": "Crafting"
+        },
+        "text": {
+          "vi": "Trầm được nghiền mịn, se thành nụ, nén, hoặc tiện thành hạt vòng — hoàn toàn thủ công.",
+          "en": "The agarwood is ground, shaped into cones and sticks, or turned into beads — entirely by hand."
+        },
+        "img": "product-flatlay-standard.jpg"
+      },
+      {
+        "title": {
+          "vi": "Đến tay bạn",
+          "en": "To your hands"
+        },
+        "text": {
+          "vi": "Một nụ cho buổi sớm, một nén cho buổi chiều. Hương giữ nếp nhà — nếp nhà giữ phúc.",
+          "en": "A cone for the morning, a stick for the evening. Scent keeps the household — the household keeps its blessing."
+        },
+        "img": "product-duong-phuc.jpg"
+      }
+    ],
+    "_huongdan": "chapters: các chặng của cửa sổ 'Hành trình của trầm' (nút Đọc câu chuyện). Nội dung viết tạm từ đoạn câu chuyện, Tinh Mộc có thể sửa."
+  },
+  "coupon": {
+    "eyebrow": {
+      "vi": "Ưu đãi",
+      "en": "Offer"
+    },
+    "heading": {
+      "vi": "Mở hộp ưu đãi",
+      "en": "Open your offer"
+    },
+    "intro": {
+      "vi": "Để lại email, nhận ngay một mã giảm giá cho đơn đầu tiên. Mỗi email một mã.",
+      "en": "Leave your email and receive a discount code for your first order. One code per email."
+    },
+    "button": {
+      "vi": "Nhận mã",
+      "en": "Get code"
+    },
+    "note": {
+      "vi": "Mã có hiệu lực 30 ngày. Đọc mã khi đặt hàng qua hotline hoặc Instagram.",
+      "en": "Valid for 30 days. Quote the code when ordering by hotline or Instagram."
+    },
+    "tiers": [
+      {
+        "percent": 10,
+        "weight": 70
+      },
+      {
+        "percent": 20,
+        "weight": 25
+      },
+      {
+        "percent": 30,
+        "weight": 5
+      }
+    ]
+  },
+  "contact": {
+    "phone": "0329 495 504",
+    "email": "tinhmoc.work@gmail.com",
+    "instagram": "tinhmocmoc",
+    "facebook": "https://www.facebook.com/p/Tinh-M%E1%BB%99c-61581332090137/",
+    "facebookLabel": {
+      "vi": "Tinh Mộc trên Facebook",
+      "en": "Tinh Mộc on Facebook"
+    },
+    "address": {
+      "vi": "315/7 Đ. Lê Văn Sỹ, Phường 13, Nhiêu Lộc, TP.HCM",
+      "en": "315/7 Le Van Sy St., Ward 13, Nhieu Loc, Ho Chi Minh City"
+    }
+  },
+  "ui": {
+    "services": {
+      "eyebrow": {
+        "vi": "Dịch vụ",
+        "en": "Services"
+      },
+      "heading": {
+        "vi": "Trải nghiệm cùng Tinh Mộc",
+        "en": "Experiences with Tinh Mộc"
+      }
+    },
+    "modal": {
+      "addToCart": {
+        "vi": "Thêm vào giỏ",
+        "en": "Add to cart"
+      },
+      "eyebrowNew": {
+        "vi": "Bộ sưu tập mới",
+        "en": "New Collection"
+      },
+      "wsTitle": {
+        "vi": "Ươm",
+        "en": "Ươm"
+      },
+      "wsLabel": {
+        "vi": "Workshop",
+        "en": "Workshop"
+      },
+      "name": {
+        "vi": "Họ tên",
+        "en": "Full name"
+      },
+      "date": {
+        "vi": "Ngày tham dự",
+        "en": "Date"
+      },
+      "sat": {
+        "vi": "Thứ 7 · 9:00",
+        "en": "Saturday · 9:00"
+      },
+      "sun": {
+        "vi": "Chủ nhật · 14:00",
+        "en": "Sunday · 14:00"
+      },
+      "book": {
+        "vi": "Đặt lịch Ươm",
+        "en": "Book a session"
+      }
+    },
+    "form": {
+      "placeholder": {
+        "vi": "Email của bạn",
+        "en": "Your email"
+      },
+      "busy": {
+        "vi": "Đang mở…",
+        "en": "Opening…"
+      },
+      "bad": {
+        "vi": "Email chưa đúng định dạng.",
+        "en": "That email doesn't look right."
+      }
+    },
+    "meta": {
+      "title": {
+        "vi": "Tinh Mộc — Trầm Việt có hồn, Di sản có gu",
+        "en": "Tinh Mộc — Vietnamese agarwood with a soul"
+      },
+      "description": {
+        "vi": "Tinh Mộc — trầm Việt có hồn, di sản có gu. Nụ trầm, nhang trầm và bộ quà tặng thủ công.",
+        "en": "Tinh Mộc — Vietnamese agarwood with a soul, heritage with taste. Incense cones, incense sticks and handmade gift sets."
+      }
+    }
+  },
+  "i18n_en": {
+    "Bộ sưu tập": "Collection",
+    "Bộ quà tặng": "Gift sets",
+    "Câu chuyện": "Story",
+    "Liên hệ": "Contact",
+    "Giỏ · 0": "Cart · 0",
+    "Bộ sưu tập mới": "Just released",
+    "Hương linh": "Where scent",
+    "hội tụ": "gathers spirit",
+    "Trầm Việt có hồn —": "Agarwood with a soul —",
+    "Di sản có gu.": "Heritage with taste.",
+    "Bốn linh thú. Bốn nếp sống. Gói trọn trong hương trầm Việt — dành cho người đủ gu để chọn quà tối giản mà sâu.": "Four sacred creatures. Four ways of living. Gathered into Vietnamese agarwood — for those with the taste to choose a gift that is spare, and deep.",
+    "Khám phá bộ quà tặng": "Explore the gift sets",
+    "Workshop Ươm": "Ươm Workshop",
+    "Linh thú": "Sacred creatures",
+    "Hương giữ nếp nhà — Nếp nhà giữ phúc.": "Scent keeps the household — the household keeps its blessing.",
+    "Bộ sưu tập linh thú": "The sacred creatures",
+    "Bốn linh thú — Bốn nếp sống": "Four creatures — four ways of living",
+    "Xem tất cả →": "View all →",
+    "::: Bộ quà tặng :::": "::: Gift sets :::",
+    "Gói sẵn phúc lộc,": "Blessing, wrapped and ready —",
+    "gửi trao cả nếp nhà.": "a way of living, handed on.",
+    "Ba mức quà — một tinh thần. Mỗi hộp đều kèm thiệp viết tay và bọc lụa đũi tay làm.": "Three tiers, one spirit. Every box comes with a handwritten card and a hand-wrapped raw-silk cover.",
+    "Được chọn nhiều nhất": "Most chosen",
+    "Bên trong hộp": "Inside the box",
+    "Từ": "From",
+    "Chọn hộp →": "Choose this box →",
+    "Giao tận nơi trong nội thành HCM": "Delivered within Ho Chi Minh City",
+    "Thiệp viết tay theo yêu cầu": "Handwritten card on request",
+    "Đặt trước tối thiểu 48h": "Order at least 48h ahead",
+    "Tư vấn đặt số lượng lớn →": "Bulk orders →",
+    "::: Triết lý :::": "::: Philosophy :::",
+    "Hương giữ nếp nhà": "Scent keeps the household",
+    "Nếp nhà giữ phúc.": "The household keeps its blessing.",
+    "Tinh Mộc không bán hương — Tinh Mộc gói lại một thói quen.": "Tinh Mộc does not sell scent — it wraps a daily ritual.",
+    "Một nếp sống chậm, đủ, và Việt.": "A way of living: slow, enough, and Vietnamese.",
+    "Trầm Việt có hồn — Di sản có gu.": "Agarwood with a soul — heritage with taste.",
+    "Sản phẩm": "Products",
+    "Nụ trầm": "Incense cones",
+    "Nhang trầm": "Incense sticks",
+    "Vòng trầm": "Agarwood bracelets",
+    "Lư xông": "Burners",
+    "Cộng đồng": "Community",
+    "Trầm Việt · Heritage · Ho Chi Minh City": "Vietnamese Agarwood · Heritage · Ho Chi Minh City"
+  },
+  "_huongdan_chitiet": "Chi tiết bộ sưu tập (cửa sổ khi bấm vào sản phẩm): gallery = 5 ô ảnh, ô \"\" là ô trống chờ ảnh (ảnh vuông, bỏ vào assets/web/); description = mô tả; contents = thành phần bao gồm; features = đặc điểm. mix = hộp tự chọn: slots = số ô quà, boxPrice = giá vỏ hộp; giá hộp = boxPrice + tổng giá các món khách chọn trong mixItems. Trường _mau: true đánh dấu nội dung/giá MẪU cần thay bằng thông tin thật.",
+  "mixItems": [
+    {
+      "id": "nu-dac-ma",
+      "name": {
+        "vi": "Nụ trầm Đắc Mã",
+        "en": "Đắc Mã incense cones"
+      },
+      "note": {
+        "vi": "Hũ 20 nụ",
+        "en": "Jar of 20 cones"
+      },
+      "price": 189000,
+      "img": ""
+    },
+    {
+      "id": "nu-phuc-trach",
+      "name": {
+        "vi": "Nụ trầm Phúc Trạch",
+        "en": "Phúc Trạch incense cones"
+      },
+      "note": {
+        "vi": "Hũ 20 nụ",
+        "en": "Jar of 20 cones"
+      },
+      "price": 550000,
+      "img": "",
+      "_mau": true
+    },
+    {
+      "id": "nhang-10",
+      "name": {
+        "vi": "Nhang trầm 10cm",
+        "en": "Agarwood incense, 10cm"
+      },
+      "note": {
+        "vi": "Bó 50 cây",
+        "en": "Bundle of 50"
+      },
+      "price": 180000,
+      "img": "",
+      "_mau": true
+    },
+    {
+      "id": "nhang-21",
+      "name": {
+        "vi": "Nhang trầm 21cm",
+        "en": "Agarwood incense, 21cm"
+      },
+      "note": {
+        "vi": "Bó 30 cây",
+        "en": "Bundle of 30"
+      },
+      "price": 260000,
+      "img": "",
+      "_mau": true
+    },
+    {
+      "id": "vong-tram",
+      "name": {
+        "vi": "Vòng trầm đeo tay",
+        "en": "Agarwood bracelet"
+      },
+      "note": {
+        "vi": "Hạt 8mm",
+        "en": "8mm beads"
+      },
+      "price": 690000,
+      "img": "",
+      "_mau": true
+    }
+  ],
+  "finder": {
+    "_huongdan": "Tìm quà hợp ý: mỗi sản phẩm/hộp quà có finder.who và finder.occasion chứa id các lựa chọn bên dưới. Ngân sách so với giá thấp nhất.",
+    "questions": [
+      {
+        "id": "who",
+        "q": {
+          "vi": "Bạn tặng ai?",
+          "en": "Who is it for?"
+        },
+        "options": [
+          {
+            "id": "bo-me",
+            "label": {
+              "vi": "Bố mẹ, ông bà",
+              "en": "Parents, grandparents"
+            }
+          },
+          {
+            "id": "doi-tac",
+            "label": {
+              "vi": "Sếp, đối tác",
+              "en": "Boss, partners"
+            }
+          },
+          {
+            "id": "ban-be",
+            "label": {
+              "vi": "Bạn bè, đồng nghiệp",
+              "en": "Friends, colleagues"
+            }
+          },
+          {
+            "id": "ban-than",
+            "label": {
+              "vi": "Chính mình",
+              "en": "Myself"
+            }
+          }
+        ]
+      },
+      {
+        "id": "occasion",
+        "q": {
+          "vi": "Nhân dịp gì?",
+          "en": "What's the occasion?"
+        },
+        "options": [
+          {
+            "id": "tet",
+            "label": {
+              "vi": "Tết, khai xuân",
+              "en": "Tết, new year"
+            }
+          },
+          {
+            "id": "tan-gia",
+            "label": {
+              "vi": "Tân gia",
+              "en": "Housewarming"
+            }
+          },
+          {
+            "id": "khai-truong",
+            "label": {
+              "vi": "Khai trương",
+              "en": "Grand opening"
+            }
+          },
+          {
+            "id": "sinh-nhat",
+            "label": {
+              "vi": "Sinh nhật, lời cảm ơn",
+              "en": "Birthday, thank-you"
+            }
+          },
+          {
+            "id": "thu-gian",
+            "label": {
+              "vi": "Thư giãn mỗi ngày",
+              "en": "Everyday calm"
+            }
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "q": {
+          "vi": "Ngân sách khoảng bao nhiêu?",
+          "en": "What's your budget?"
+        },
+        "options": [
+          {
+            "id": "b1",
+            "label": {
+              "vi": "Dưới 500.000₫",
+              "en": "Under 500,000₫"
+            },
+            "max": 500000
+          },
+          {
+            "id": "b2",
+            "label": {
+              "vi": "500.000 – 1.500.000₫",
+              "en": "500,000 – 1,500,000₫"
+            },
+            "min": 500000,
+            "max": 1500000
+          },
+          {
+            "id": "b3",
+            "label": {
+              "vi": "1.500.000 – 3.000.000₫",
+              "en": "1,500,000 – 3,000,000₫"
+            },
+            "min": 1500000,
+            "max": 3000000
+          },
+          {
+            "id": "b4",
+            "label": {
+              "vi": "Trên 3.000.000₫",
+              "en": "Over 3,000,000₫"
+            },
+            "min": 3000000
+          }
+        ]
+      }
+    ]
+  }
+}
