@@ -67,6 +67,7 @@
 <script src="cart-config.js"></script>
 <script src="cart.js" defer></script>
 <script src="interactions.js" defer></script>
+<script src="smoke-quotes.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -703,6 +704,18 @@
         busy ? L("Đang gửi…", "Sending…") : (M.book || "Đặt lịch Ươm")));
   }
 
+  // Câu chữ hóa khói vàng kim, 12 hình mẫu (smoke-quotes.js)
+  function SmokeQuotes() {
+    var ref = React.useRef(null);
+    React.useEffect(function () {
+      if (!ref.current || !window.tmSmokeQuotes) return;
+      return window.tmSmokeQuotes(ref.current);
+    }, []);
+    return h("section", { id: "smoke-quotes", className: "tm-sq" },
+      h("div", { className: "tm-sq__eyebrow" }, "12 hình mẫu trong mỗi người"),
+      h("div", { ref: ref }));
+  }
+
   function App(props) {
     var data = props.data, M = (data.ui || {}).modal || {};
     var m = useState(null), modal = m[0], setModal = m[1];
@@ -755,6 +768,7 @@
       h(FinderBand, { lang: props.lang, onOpen: function () { setModal("finder"); } }),
       h(NS.GiftSetsList, { items: data.giftSets }),
       h(NS.PhilosophyBlock),
+      h(SmokeQuotes),
       h(ServicesSection, { items: data.services, onCTA: nav, ui: (data.ui || {}).services }),
       h(NS.StorySection, { story: data.story }),
       h(CouponSection, { config: data.coupon, ui: (data.ui || {}).form }),
