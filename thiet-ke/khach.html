@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cá nhân hóa đế trầm</title>
+<meta name="claude:search" content="Công cụ thiết kế và cá nhân hóa đế đốt trầm hương 3D. Người dùng chọn mẫu nhịp cột châu Âu, mái ngói Á Đông, vòm lồng, cầu gai, sen đá, ốc, trăng, núi sương, lư xông hoặc hũ trầm, khắc tên, lời chúc, logo rồi xoay xem trước với khói. Giao diện nâu trầm và cam đất, kiểu 3D product configurator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Philosopher:wght@700&family=Dancing+Script:wght@700&family=Patrick+Hand&family=Playfair+Display:wght@700&family=Lobster&display=swap">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","manifold":"https://cdn.jsdelivr.net/npm/manifold-3d@3.0.1/manifold.js"}}</script>
+</head>
+<body>
+<header id="dau"></header>
+<nav id="ke" aria-label="Chọn mẫu"></nav>
+<main id="nhin">
+  <div id="cho" role="status"><h2>Thiết kế đế trầm</h2><p id="choChu">Đang tải bộ dựng 3D</p><progress id="choSo" max="4" value="0"></progress></div>
+  <div id="ten"></div><div id="do"></div><div id="canh"></div><div id="goc"></div>
+</main>
+<aside id="bang" aria-label="Bảng chỉnh"><div id="tab" role="tablist"></div><div id="noi"></div><div id="duoi"></div></aside>
+<dialog id="hop"></dialog>
+<div id="bao" role="status" hidden></div>
+<script>window.CHI_KHACH = true;</script>
+<script src="js/cau-hinh.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/manifold-wasm.js"></script>
+<script src="js/hinh-khoi.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

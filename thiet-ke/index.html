@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#251710">
+<title>Khắc tên lên đế trầm · Tinh Mộc</title>
+<meta name="description" content="Chọn dáng đế trầm, khắc tên hoặc lời chúc và xem trước sản phẩm 3D trước khi đặt.">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<link rel="stylesheet" href="../cart.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; background: var(--bg-dark); }
+  .tk-dau { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; min-height: 52px; padding: 0 max(18px, env(safe-area-inset-left)); background: var(--bg); color: var(--fg1); }
+  .tk-dau a, .tk-dau button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 14px/1.2 var(--font-sans); text-decoration: none; cursor: pointer; }
+  .tk-dau a:hover, .tk-dau button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .tk-dau :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  .tm-cart, .tm-cart-fab, .tm-toast {
+    --cart-bg: var(--bg); --cart-surface: var(--bg-alt); --cart-ink: var(--fg1); --cart-muted: var(--fg2);
+    --cart-line: var(--border); --cart-accent: var(--tm-espresso-600); --cart-accent-ink: var(--tm-cream-50);
+    --cart-gold: var(--tm-amber-500); --cart-danger: var(--tm-clay-600);
+    --cart-serif: var(--font-display); --cart-sans: var(--font-sans);
+  }
+  .tm-cart .tm-btn, .tm-invoice-toggle { border-radius: 0; }
+</style>
+<script src="../cart-config.js"></script>
+<script src="../cart.js" defer></script>
+</head>
+<body>
+<header class="tk-dau">
+  <a href="../">← Về Tinh Mộc</a>
+  <button type="button" data-open-cart>Giỏ hàng<span id="so"></span></button>
+</header>
+<iframe id="khung" title="Khắc tên lên đế trầm và xem trước 3D" allow="clipboard-write"></iframe>
+<script>
+/* GIÁ ĐẾ TRẦM KHẮC TÊN, đồng, chưa gồm VAT. Để null thì giỏ hàng ghi "Báo giá sau". */
+var GIA = { nho: null, vua: null, lon: null };
+
+(function () {
+  var khung = document.getElementById('khung'), q = new URLSearchParams(location.search), s = new URLSearchParams();
+  ['mau', 'ma'].forEach(function (k) { if (q.get(k)) s.set(k, q.get(k)); });
+  khung.src = 'khach.html' + (String(s) ? '?' + s : '');
+
+  function thuNho(anh, xong) {          // ảnh trong giỏ chỉ cần nhỏ
+    var i = new Image();
+    i.onload = function () {
+      var c = document.createElement('canvas'), n = Math.min(i.width, i.height); c.width = c.height = 200;
+      c.getContext('2d').drawImage(i, (i.width - n) / 2, (i.height - n) / 2, n, n, 0, 0, 200, 200); xong(c.toDataURL('image/jpeg', .8));
+    };
+    i.onerror = function () { xong(''); };
+    i.src = anh;
+  }
+  addEventListener('message', function (e) {
+    if (e.origin !== location.origin || e.source !== khung.contentWindow || !e.data || e.data.type !== 'tinhmoc:thiet-ke') return;
+    var d = e.data, co = { nho: 'cỡ nhỏ', vua: 'cỡ vừa', lon: 'cỡ lớn' }[d.co] || d.kichThuoc;
+    thuNho(d.anh, function (anh) {
+      window.TinhMocCart.add({
+        id: 'de-tram-khac-ten-' + d.mau, name: 'Đế trầm khắc tên: ' + d.tenMau, price: GIA[d.co] || 0, image: anh,
+        variant: [d.loiKhac && 'Khắc “' + d.loiKhac.replace(/\s+/g, ' ') + '”', co, d.chatLieu, d.logoRieng && 'có hình riêng, gửi hình qua Zalo', 'mã ' + d.ma].filter(Boolean).join(' · ')
+      });
+    });
+  });
+  document.addEventListener('tinhmoc:cart-change', function (e) {
+    var n = e.detail.items.reduce(function (t, x) { return t + x.qty; }, 0); document.getElementById('so').textContent = n ? ' · ' + n : '';
+  });
+})();
+</script>
+</body>
+</html>

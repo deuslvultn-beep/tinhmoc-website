@@ -36,6 +36,15 @@
     --cart-serif: var(--font-display); --cart-sans: var(--font-sans);
   }
   .tm-cart .tm-btn, .tm-invoice-toggle { border-radius: 0; }
+  .tm-tk { background: var(--bg-alt); padding: 96px 56px; }
+  .tm-tk__in { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .tm-tk__pic img { display: block; width: 100%; height: auto; }
+  .tm-tk h2 { font-family: var(--font-serif); font-size: 44px; line-height: 1.15; font-weight: 500; margin: 0; color: var(--fg1); text-wrap: balance; }
+  .tm-tk p { font-family: var(--font-serif); font-size: 18px; line-height: 1.6; color: var(--fg1); max-width: 440px; margin: 18px 0 0; }
+  .tm-tk__btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 0 26px; background: var(--tm-espresso-600); color: var(--tm-cream-50); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .tm-tk__btn:hover { background: var(--tm-espresso-800); }
+  .tm-tk__btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+  @media (max-width: 820px) { .tm-tk { padding: 56px 20px; } .tm-tk__in { grid-template-columns: 1fr; gap: 28px; } .tm-tk h2 { font-size: 32px; } }
   .close { position: absolute; top: 16px; right: 20px; background: 0; border: 0; font-size: 22px; color: var(--fg1); cursor: pointer; }
 </style>
 <!-- Màn chào video: quyết định & bắt đầu tải video thật sớm (trước React) để kịp phát trên mạng chậm.
@@ -716,6 +725,20 @@
       h("div", { ref: ref }));
   }
 
+  // Khắc tên lên đế trầm, xem trước 3D (thư mục thiet-ke/)
+  function DesignBand(props) {
+    var en = props.lang === "en";
+    function L(vi, eng) { return en ? eng : vi; }
+    return h("section", { id: "khac-ten", className: "tm-tk" },
+      h("div", { className: "tm-tk__in" },
+        h("a", { className: "tm-tk__pic", href: "thiet-ke/", tabIndex: -1, "aria-hidden": "true" },
+          h("img", { src: ASSETS + "thiet-ke-de-tram.jpg", alt: "", width: 1200, height: 1000, loading: "lazy", decoding: "async" })),
+        h("div", null,
+          h("h2", null, L("Khắc tên bạn lên đế trầm", "Your words on an incense holder")),
+          h("p", null, L("Chọn một dáng đế, viết tên hoặc lời chúc, rồi xoay xem sản phẩm 3D với chữ đã khắc trước khi đặt.", "Pick a shape, write a name or a wish, and turn the finished piece around in 3D before you order.")),
+          h("a", { className: "tm-tk__btn", href: "thiet-ke/" }, L("Thiết kế của bạn", "Design yours")))));
+  }
+
   function App(props) {
     var data = props.data, M = (data.ui || {}).modal || {};
     var m = useState(null), modal = m[0], setModal = m[1];
@@ -767,6 +790,7 @@
       h(NS.CollectionGrid, { onSelect: setSelected, items: data.products }),
       h(FinderBand, { lang: props.lang, onOpen: function () { setModal("finder"); } }),
       h(NS.GiftSetsList, { items: data.giftSets }),
+      h(DesignBand, { lang: props.lang }),
       h(NS.PhilosophyBlock),
       h(SmokeQuotes),
       h(ServicesSection, { items: data.services, onCTA: nav, ui: (data.ui || {}).services }),

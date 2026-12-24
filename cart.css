@@ -185,7 +185,7 @@
   background: var(--cart-line);
 }
 .tm-cart__name { margin: 0; font: 500 18px/1.25 var(--cart-serif); }
-.tm-cart__variant { margin: 2px 0 0; font-size: 12px; color: var(--cart-muted); }
+.tm-cart__variant { margin: 2px 0 0; font-size: 12px; color: var(--cart-muted); overflow-wrap: anywhere; }
 .tm-cart__unit { margin: 4px 0 0; font-size: 13px; color: var(--cart-muted); }
 .tm-cart__line-total { font-weight: 500; white-space: nowrap; text-align: right; }
 

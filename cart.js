@@ -151,6 +151,9 @@
     return m ? Number(m[0].replace(/[.,]/g, "")) : NaN;
   }
 
+  // Món chưa có giá niêm yết (price = 0), ví dụ đế trầm khắc tên
+  function gia(v) { return v ? fmt(v) : "Báo giá sau"; }
+
   function add(product) {
     if (product) product = Object.assign({}, product, { price: parsePrice(product.price) });
     if (!product || !isFinite(product.price) || !(product.id || product.name)) {
@@ -338,14 +341,14 @@
           "<div>" +
             '<p class="tm-cart__name">' + esc(it.name) + "</p>" +
             (it.variant ? '<p class="tm-cart__variant">' + esc(it.variant) + "</p>" : "") +
-            '<p class="tm-cart__unit">' + fmt(it.price) + "</p>" +
+            '<p class="tm-cart__unit">' + gia(it.price) + "</p>" +
             '<div class="tm-qty" role="group" aria-label="Số lượng ' + esc(it.name) + '">' +
               '<button type="button" data-act="dec" aria-label="Giảm">−</button>' +
               "<span>" + it.qty + "</span>" +
               '<button type="button" data-act="inc" aria-label="Tăng"' + (it.qty >= 99 ? " disabled" : "") + ">+</button>" +
             "</div>" +
           "</div>" +
-          '<div><div class="tm-cart__line-total">' + fmt(it.price * it.qty) + "</div>" +
+          '<div><div class="tm-cart__line-total">' + (it.price ? fmt(it.price * it.qty) : "") + "</div>" +
             '<button type="button" class="tm-cart__remove" data-act="remove">Xóa</button></div>' +
         "</li>";
       }).join("");
@@ -359,7 +362,7 @@
           '<div class="tm-cart__row"><span>Phí giao hàng</span><span>' + shippingLabel(t) + "</span></div>" +
           '<div class="tm-cart__row tm-cart__row--total"><span>Tổng cộng</span><strong>' + fmt(t.total) + "</strong></div>" +
           '<p class="tm-cart__note">Đã bao gồm thuế VAT ' + vatPct + "%" +
-            (t.shippingNote === "quote" ? ", chưa gồm phí vận chuyển." : ".") + "</p>" +
+            (t.shippingNote === "quote" ? ", chưa gồm phí vận chuyển." : ".") + (items.some(function (it) { return !it.price; }) ? " Món ghi “Báo giá sau” chưa tính vào tổng, Tinh Mộc sẽ gọi báo giá trước khi làm." : "") + "</p>" +
         "</div>";
     }
 
@@ -512,7 +515,7 @@
   function orderText(o) {
     var lines = ["ĐƠN HÀNG TINH MỘC " + o.code, ""];
     o.items.forEach(function (it) {
-      lines.push("• " + it.name + (it.variant ? " (" + it.variant + ")" : "") + " × " + it.qty + " = " + fmt(it.lineTotal));
+      lines.push("• " + it.name + (it.variant ? " (" + it.variant + ")" : "") + " × " + it.qty + " = " + gia(it.lineTotal));
     });
     lines.push("", "Tạm tính: " + fmt(o.totals.subtotal),
       "VAT " + Math.round(o.totals.vatRate * 1000) / 10 + "%: " + fmt(o.totals.vat),
