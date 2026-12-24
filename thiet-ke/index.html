@@ -39,8 +39,9 @@
 <p class="tk-uu" id="uuDai" hidden></p>
 <iframe id="khung" title="Khắc tên lên đế trầm và xem trước 3D" allow="clipboard-write"></iframe>
 <script>
-/* GIÁ ĐẾ TRẦM KHẮC TÊN, đồng, chưa gồm VAT. Để null thì giỏ hàng ghi "Báo giá sau". */
-var GIA = { nho: null, vua: null, lon: null };
+/* GIÁ LẺ ĐẾ TRẦM KHẮC TÊN theo chất liệu và cỡ, đồng, chưa gồm VAT.
+   Để null, hoặc chất liệu không có trong bảng, thì giỏ hàng ghi "Báo giá sau". */
+var GIA = { 'Thạch cao': { nho: null, vua: null, lon: null } };
 
 (function () {
   var uu = (window.TINHMOC_CART_CONFIG || {}).freeCustom;   // mức ưu đãi nằm ở ../cart-config.js
@@ -66,7 +67,7 @@ var GIA = { nho: null, vua: null, lon: null };
     var d = e.data, co = { nho: 'cỡ nhỏ', vua: 'cỡ vừa', lon: 'cỡ lớn' }[d.co] || d.kichThuoc;
     thuNho(d.anh, function (anh) {
       window.TinhMocCart.add({
-        id: 'de-tram-khac-ten-' + d.mau, name: 'Đế trầm khắc tên: ' + d.tenMau, price: GIA[d.co] || 0, image: anh,
+        id: 'de-tram-khac-ten-' + d.mau, name: 'Đế trầm khắc tên: ' + d.tenMau, price: (GIA[d.chatLieu] || {})[d.co] || 0, image: anh,
         variant: [d.loiKhac && 'Khắc “' + d.loiKhac.replace(/\s+/g, ' ') + '”', co, d.chatLieu, d.logoRieng && 'có hình riêng, gửi hình qua Zalo', 'mã ' + d.ma].filter(Boolean).join(' · ')
       });
     });

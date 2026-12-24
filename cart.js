@@ -93,7 +93,7 @@
   /* ---------- Tính tiền ---------- */
   function totals() {
     var rate = Number(config.vatRate) || 0;
-    var gross = items.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
+    var gross = items.reduce(function (s, it) { return s + it.price * it.qty; }, 0) - uuDai().giam;
     var count = items.reduce(function (s, it) { return s + it.qty; }, 0);
     var subtotal, vat;
     if (config.pricesIncludeVat) {
@@ -151,21 +151,30 @@
     return m ? Number(m[0].replace(/[.,]/g, "")) : NaN;
   }
 
-  // Món chưa có giá niêm yết (price = 0), ví dụ đế trầm khắc tên: "Báo giá sau", hoặc miễn phí
-  // khi đơn đạt mức config.freeCustom.from. Trả về { text, free }, free = số cái được miễn phí.
+  // Ưu đãi miễn phí đế trầm khắc tên (config.freeCustom). Đơn đạt mức khi số tiền còn phải trả
+  // SAU KHI trừ đế miễn phí vẫn từ mức đó trở lên. free = số cái miễn phí theo từng món trong giỏ.
+  function uuDai() {
+    var c = config.freeCustom, gross = items.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+    var r = { from: 0, free: {}, giam: 0, thieu: 0 };
+    if (!c || !c.from) return r;
+    var con = c.qty || 1;
+    items.forEach(function (x) {
+      if (x.id.indexOf(c.idPrefix) !== 0 || con <= 0) return;
+      var n = Math.min(con, x.qty);
+      r.free[x.key] = n; r.giam += n * x.price; con -= n;
+    });
+    r.from = c.from;
+    if (gross - r.giam < c.from) { r.thieu = c.from - (gross - r.giam); r.giam = 0; }
+    return r;
+  }
+  // Chữ giá của một món: { text, free, tien }. price = 0 nghĩa là chưa có giá niêm yết.
   function giaMon(it) {
-    if (it.price) return { text: fmt(it.price), free: 0 };
-    var c = config.freeCustom, sau = { text: "Báo giá sau", free: 0 };
-    if (!c || !c.from || it.id.indexOf(c.idPrefix) !== 0) return sau;
-    var gross = items.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
-    var con = c.qty || 1;                       // số suất miễn phí còn lại sau các đế đứng trước trong giỏ
-    for (var i = 0; i < items.length && items[i].key !== it.key; i++) {
-      if (!items[i].price && items[i].id.indexOf(c.idPrefix) === 0) con -= items[i].qty;
-    }
-    if (con <= 0) return sau;
-    if (gross < c.from) return { text: "Báo giá sau. Mua thêm " + fmt(c.from - gross) + " để được miễn phí", free: 0 };
-    if (it.qty <= con) return { text: "Miễn phí cho đơn từ " + fmt(c.from), free: it.qty };
-    return { text: "Miễn phí " + con + " đế, " + (it.qty - con) + " đế còn lại báo giá sau", free: con };
+    var u = uuDai(), n = u.free[it.key] || 0, goc = it.price ? fmt(it.price) : "Báo giá sau";
+    if (n && u.thieu) return { text: goc + ". Mua thêm " + fmt(u.thieu) + " để được miễn phí" + (it.qty > n ? " " + n + " đế" : ""), free: 0, tien: it.price * it.qty };
+    var tien = it.price * (it.qty - n);
+    if (!n) return { text: goc, free: 0, tien: tien };
+    if (n === it.qty) return { text: "Miễn phí cho đơn từ " + fmt(u.from), free: n, tien: tien };
+    return { text: it.price ? goc + ", miễn phí " + n + " đế" : "Miễn phí " + n + " đế, " + (it.qty - n) + " đế còn lại báo giá sau", free: n, tien: tien };
   }
 
   function add(product) {
@@ -362,7 +371,7 @@
               '<button type="button" data-act="inc" aria-label="Tăng"' + (it.qty >= 99 ? " disabled" : "") + ">+</button>" +
             "</div>" +
           "</div>" +
-          '<div><div class="tm-cart__line-total">' + (it.price ? fmt(it.price * it.qty) : giaMon(it).free === it.qty ? fmt(0) : "") + "</div>" +
+          '<div><div class="tm-cart__line-total">' + (it.price || giaMon(it).free === it.qty ? fmt(giaMon(it).tien) : "") + "</div>" +
             '<button type="button" class="tm-cart__remove" data-act="remove">Xóa</button></div>' +
         "</li>";
       }).join("");
@@ -518,9 +527,9 @@
         email: f.invoiceEmail, buyerName: f.buyerName || ""
       } : null,
       items: items.map(function (it) {
-        // món không có giá: ghi rõ "Miễn phí…" / "Báo giá sau" vào variant để bảng đơn cũng thấy
-        var variant = it.price ? it.variant : [it.variant, giaMon(it).text].filter(Boolean).join(" · ");
-        return { id: it.id, name: it.name, variant: variant, unitPrice: it.price, qty: it.qty, lineTotal: it.price * it.qty };
+        // món miễn phí hoặc chưa có giá: ghi rõ vào variant để bảng đơn cũng thấy
+        var g = giaMon(it), variant = it.price && !g.free ? it.variant : [it.variant, g.text].filter(Boolean).join(" · ");
+        return { id: it.id, name: it.name, variant: variant, unitPrice: it.price, qty: it.qty, lineTotal: g.tien };
       }),
       totals: t,
       pricesIncludeVat: !!config.pricesIncludeVat,
