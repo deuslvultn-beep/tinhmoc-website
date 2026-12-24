@@ -17,6 +17,10 @@ window.TINHMOC_CART_CONFIG = {
     { id: "tinh", label: "Tỉnh/thành khác", fee: null, quoteLabel: "Báo phí sau" }
   ],
 
+  // Đế trầm khắc tên: miễn phí cho đơn từ mức này (tạm tính, chưa VAT). qty = số đế được miễn phí mỗi đơn.
+  // Dưới mức này, hoặc đế thứ hai trở đi, giỏ ghi "Báo giá sau". Đặt from: 0 để tắt ưu đãi.
+  freeCustom: { idPrefix: "de-tram-khac-ten-", from: 2000000, qty: 1 },
+
   // Liên hệ hiển thị ở màn hình xác nhận đơn (để "" thì ẩn nút)
   hotline: "0329 495 504",
   zalo: "0329495504",

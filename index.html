@@ -41,6 +41,7 @@
   .tm-tk__pic img { display: block; width: 100%; height: auto; }
   .tm-tk h2 { font-family: var(--font-serif); font-size: 44px; line-height: 1.15; font-weight: 500; margin: 0; color: var(--fg1); text-wrap: balance; }
   .tm-tk p { font-family: var(--font-serif); font-size: 18px; line-height: 1.6; color: var(--fg1); max-width: 440px; margin: 18px 0 0; }
+  .tm-tk .tm-tk__gift { font-weight: 600; }
   .tm-tk__btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 0 26px; background: var(--tm-espresso-600); color: var(--tm-cream-50); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
   .tm-tk__btn:hover { background: var(--tm-espresso-800); }
   .tm-tk__btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
@@ -729,6 +730,9 @@
   function DesignBand(props) {
     var en = props.lang === "en";
     function L(vi, eng) { return en ? eng : vi; }
+    var uuDai = (window.TINHMOC_CART_CONFIG || {}).freeCustom;   // mức ưu đãi nằm ở cart-config.js
+    if (uuDai && !uuDai.from) uuDai = null;
+    var tien = uuDai && uuDai.from.toLocaleString("vi-VN") + "₫";
     return h("section", { id: "khac-ten", className: "tm-tk" },
       h("div", { className: "tm-tk__in" },
         h("a", { className: "tm-tk__pic", href: "thiet-ke/", tabIndex: -1, "aria-hidden": "true" },
@@ -736,6 +740,7 @@
         h("div", null,
           h("h2", null, L("Khắc tên bạn lên đế trầm", "Your words on an incense holder")),
           h("p", null, L("Chọn một dáng đế, viết tên hoặc lời chúc, rồi xoay xem sản phẩm 3D với chữ đã khắc trước khi đặt.", "Pick a shape, write a name or a wish, and turn the finished piece around in 3D before you order.")),
+          uuDai && h("p", { className: "tm-tk__gift" }, L("Miễn phí " + uuDai.qty + " đế khắc tên cho đơn từ " + tien + " (chưa VAT).", uuDai.qty + " engraved holder free with orders from " + tien + " (before VAT).")),
           h("a", { className: "tm-tk__btn", href: "thiet-ke/" }, L("Thiết kế của bạn", "Design yours")))));
   }
 
