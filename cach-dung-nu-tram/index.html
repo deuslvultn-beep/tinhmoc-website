@@ -31,7 +31,7 @@ p{margin:0 0 12px}
 /* chương 0: tên nằm sau nụ trầm */
 #mo{min-height:150vh;background:var(--c1)}
 #mo .big{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:0;margin-bottom:-100vh;margin-bottom:-100svh}
-#mo h1{font-size:clamp(96px,22vw,340px);line-height:1;margin:0;white-space:nowrap;color:var(--e6);display:flex;gap:min(28vw,38vh);transform:translateY(-4%)}
+#mo h1{font-size:clamp(96px,22vw,340px);line-height:1;margin:0;white-space:nowrap;color:var(--e6);position:relative;display:flex;gap:min(28vw,38vh);transform:translateY(-4%)}
 #mo .t{justify-content:flex-end;padding-bottom:6vh;flex-direction:row;justify-content:space-between;align-items:flex-end}
 #mo .t p{max-width:300px;margin:0}
 #mo .t p+p{text-align:right}
@@ -298,8 +298,10 @@ addEventListener('mousedown',e=>{if(!e.target.closest('a,button,#pick'))e.preven
 addEventListener('pointerup',e=>{prT=0;if(drag&&Math.hypot(e.clientX-dx0,e.clientY-dy0)<8&&over(e))mo(chNow<1.55?'nu':'de')});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')spinT-=.5;if(e.key==='ArrowRight')spinT+=.5});
 for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>{drag=0;prT=0});
-const size=()=>{W=document.documentElement.clientWidth;H=$('#stage').clientHeight;V=innerHeight;narrow=W<=760;tops=secs.map(s=>s.offsetTop);hs=secs.map(s=>s.offsetHeight);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();vw=2*9.2*Math.tan(14*Math.PI/180)*cam.aspect};
-new ResizeObserver(size).observe(document.body);addEventListener('resize',size);size();
+const h1=$('#mo h1');const size=()=>{W=document.documentElement.clientWidth;H=$('#stage').clientHeight;V=innerHeight;narrow=W<=760;tops=secs.map(s=>s.offsetTop);hs=secs.map(s=>s.offsetHeight);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();vw=2*9.2*Math.tan(14*Math.PI/180)*cam.aspect;
+ // khe giữa hai chữ và thân nụ (nghiêng nên lệch phải .04H ở tầm chữ) nằm trùng tâm, hai bên cách đều
+ h1.style.left='0';if(!narrow){const a=h1.children[0].getBoundingClientRect(),b=h1.children[1].getBoundingClientRect(),g=(a.right+b.left)/2,d=Math.min(W*.445+H*.04-g,W-W*.05-b.right,W*.05);h1.style.left=d+'px';K[0][0]=(g+d-H*.04)/W-.5}};
+new ResizeObserver(size).observe(document.body);addEventListener('resize',size);size();document.fonts?.ready.then(size);
 // chỉ dẫn
 const tg=$('#tags'),svg=$('#tags svg'),td=[...tg.querySelectorAll('div')],anc=[[2.2,-.02,.0],[1.03,.33,.1],[.36,-.0,.43],[.06,.4,.3]],v3=new T.Vector3;
 svg.innerHTML=anc.map(()=>'<path/><circle r="3"/>').join('');const sp=[...svg.querySelectorAll('path')],sc=[...svg.querySelectorAll('circle')];
