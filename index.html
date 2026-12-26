@@ -46,7 +46,7 @@
   .tm-tk__btn:hover { background: var(--tm-espresso-800); }
   .tm-tk__btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
   @media (max-width: 820px) { .tm-tk { padding: 56px 20px; } .tm-tk__in { grid-template-columns: 1fr; gap: 28px; } .tm-tk h2 { font-size: 32px; } }
-  /* Cách dùng nụ trầm: dải giới thiệu và cửa sổ 3D (thư mục cach-dung-nu-tram/) */
+  /* Cách dùng nụ trầm: dải giới thiệu và cửa sổ 3D (thư mục huong-dan/) */
   .tm-cd { background: var(--tm-espresso-900); padding: 96px 56px; }
   .tm-cd .tm-tk__in { grid-template-columns: 1fr 1.15fr; }
   .tm-cd h2, .tm-cd p { color: var(--tm-cream-50); }
@@ -760,7 +760,7 @@
           h("a", { className: "tm-tk__btn", href: "thiet-ke/" }, L("Thiết kế của bạn", "Design yours")))));
   }
 
-  // Cách dùng nụ trầm: trang 3D cuộn để thắp (thư mục cach-dung-nu-tram/), mở trong cửa sổ toàn màn hình
+  // Cách dùng nụ trầm: trang 3D cuộn để thắp (thư mục huong-dan/), mở trong cửa sổ toàn màn hình
   function GuideBand(props) {
     function L(vi, eng) { return props.lang === "en" ? eng : vi; }
     return h("section", { id: "cach-dung-nu", className: "tm-tk tm-cd" },
@@ -791,7 +791,7 @@
       h("div", { className: "tm-gd__top" },
         h("span", null, en ? "How to burn an incense cone" : "Cách dùng nụ trầm"),
         h("button", { type: "button", ref: ref, onClick: props.onClose }, en ? "Close ✕" : "Đóng ✕")),
-      h("iframe", { src: "cach-dung-nu-tram/", title: en ? "Interactive 3D incense cone" : "Nụ trầm 3D tương tác" }));
+      h("iframe", { src: "huong-dan/", title: en ? "Interactive 3D incense cone" : "Nụ trầm 3D tương tác" }));
   }
 
   function App(props) {
