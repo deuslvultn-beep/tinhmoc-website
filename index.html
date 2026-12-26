@@ -46,6 +46,22 @@
   .tm-tk__btn:hover { background: var(--tm-espresso-800); }
   .tm-tk__btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
   @media (max-width: 820px) { .tm-tk { padding: 56px 20px; } .tm-tk__in { grid-template-columns: 1fr; gap: 28px; } .tm-tk h2 { font-size: 32px; } }
+  /* Cách dùng nụ trầm: dải giới thiệu và cửa sổ 3D (thư mục cach-dung-nu-tram/) */
+  .tm-cd { background: var(--tm-espresso-900); padding: 96px 56px; }
+  .tm-cd .tm-tk__in { grid-template-columns: 1fr 1.15fr; }
+  .tm-cd h2, .tm-cd p { color: var(--tm-cream-50); }
+  .tm-cd__pic { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tm-cd__pic img { display: block; width: 100%; height: auto; }
+  .tm-cd .tm-tk__btn { border: 0; cursor: pointer; font-family: inherit; background: var(--tm-cream-50); color: var(--tm-espresso-600); }
+  .tm-cd .tm-tk__btn:hover { background: var(--tm-amber-300); }
+  .tm-cd :focus-visible, .tm-gd :focus-visible { outline: 2px solid var(--tm-amber-500); outline-offset: 3px; }
+  @media (max-width: 820px) { .tm-cd { padding: 56px 20px; } .tm-cd .tm-tk__in { grid-template-columns: 1fr; } }
+  .tm-gd { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--tm-espresso-900); }
+  .tm-gd__top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: env(safe-area-inset-top) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); background: var(--tm-espresso-800); color: var(--tm-cream-50); font: 500 15px/1.2 var(--font-sans); }
+  .tm-gd__top button { min-height: 48px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .tm-gd__top button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .tm-gd iframe { flex: 1; min-height: 0; width: 100%; border: 0; display: block; background: var(--bg); }
+  .tm-wsl { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 16px; padding: 0; border: 0; background: none; color: var(--fg1); font: 500 15px/1.3 var(--font-sans); text-align: left; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; cursor: pointer; }
   .close { position: absolute; top: 16px; right: 20px; background: 0; border: 0; font-size: 22px; color: var(--fg1); cursor: pointer; }
 </style>
 <!-- Màn chào video: quyết định & bắt đầu tải video thật sớm (trước React) để kịp phát trên mạng chậm.
@@ -744,6 +760,40 @@
           h("a", { className: "tm-tk__btn", href: "thiet-ke/" }, L("Thiết kế của bạn", "Design yours")))));
   }
 
+  // Cách dùng nụ trầm: trang 3D cuộn để thắp (thư mục cach-dung-nu-tram/), mở trong cửa sổ toàn màn hình
+  function GuideBand(props) {
+    function L(vi, eng) { return props.lang === "en" ? eng : vi; }
+    return h("section", { id: "cach-dung-nu", className: "tm-tk tm-cd" },
+      h("div", { className: "tm-tk__in" },
+        h("div", null,
+          h("h2", null, L("Cách dùng nụ trầm", "How to burn an incense cone")),
+          h("p", null, L("Chọn kiểu nụ và kiểu đế, rồi cuộn để đặt nụ, châm lửa và xem khói trầm quấn quanh đế.", "Pick a cone and a holder, then scroll to set it down, light it and watch the smoke curl around the base.")),
+          h("button", { type: "button", className: "tm-tk__btn", onClick: props.onOpen }, L("Thắp thử một nụ", "Light one"))),
+        h("button", { type: "button", className: "tm-cd__pic", onClick: props.onOpen, tabIndex: -1, "aria-hidden": "true" },
+          h("img", { src: ASSETS + "cach-dung-nu-tram.jpg", alt: "", width: 1200, height: 1000, loading: "lazy", decoding: "async" }))));
+  }
+  function GuideDialog(props) {
+    var en = props.lang === "en", ref = React.useRef(null);
+    React.useEffect(function () {
+      var before = document.activeElement, ov = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = "hidden";
+      window.tmCloseGuide = props.onClose;                      // trang 3D gọi khi bấm Esc bên trong khung
+      function key(e) { if (e.key === "Escape") props.onClose(); }
+      document.addEventListener("keydown", key);
+      if (ref.current) ref.current.focus();
+      return function () {
+        document.documentElement.style.overflow = ov; window.tmCloseGuide = null;
+        document.removeEventListener("keydown", key);
+        if (before && before.focus) before.focus({ preventScroll: true });
+      };
+    }, []);
+    return h("div", { className: "tm-gd", role: "dialog", "aria-modal": "true", "aria-label": en ? "How to burn an incense cone" : "Cách dùng nụ trầm" },
+      h("div", { className: "tm-gd__top" },
+        h("span", null, en ? "How to burn an incense cone" : "Cách dùng nụ trầm"),
+        h("button", { type: "button", ref: ref, onClick: props.onClose }, en ? "Close ✕" : "Đóng ✕")),
+      h("iframe", { src: "cach-dung-nu-tram/", title: en ? "Interactive 3D incense cone" : "Nụ trầm 3D tương tác" }));
+  }
+
   function App(props) {
     var data = props.data, M = (data.ui || {}).modal || {};
     var m = useState(null), modal = m[0], setModal = m[1];
@@ -760,11 +810,12 @@
     }
     function stop(e) { e.stopPropagation(); }
     function scrollToId(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    // Điều hướng chung cho bundle & footer: window.tmNav("collection" | "gifts" | "story" | "workshop" | "finder" | "top" | "product:<id>")
+    // Điều hướng chung cho bundle & footer: window.tmNav("collection" | "gifts" | "story" | "workshop" | "finder" | "guide" | "top" | "product:<id>")
     window.tmNav = function (a) {
       if (a === "story") setModal("story");
       else if (a === "workshop") setModal("workshop");
       else if (a === "finder") setModal("finder");
+      else if (a === "guide") setModal("guide");
       else if (a === "top") window.scrollTo({ top: 0, behavior: "smooth" });
       else if (a === "gifts") scrollToId("gift-sets");
       else if (a === "collection") scrollToId("collection");
@@ -774,8 +825,8 @@
       }
     };
     React.useEffect(function () {
-      // Link chia sẻ: moctinh.netlify.app/#tim-qua, #hanh-trinh, #workshop, #dac-ma …
-      var map = { "#tim-qua": "finder", "#hanh-trinh": "story", "#workshop": "workshop" };
+      // Link chia sẻ: moctinh.netlify.app/#tim-qua, #hanh-trinh, #workshop, #cach-dung, #dac-ma …
+      var map = { "#tim-qua": "finder", "#hanh-trinh": "story", "#workshop": "workshop", "#cach-dung": "guide" };
       function fromHash() {
         var hs = decodeURIComponent(location.hash || "");
         if (map[hs]) window.tmNav(map[hs]);
@@ -787,12 +838,13 @@
     }, []);
     function closeModal() {
       setModal(null);
-      if (/^#(tim-qua|hanh-trinh|workshop)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      if (/^#(tim-qua|hanh-trinh|workshop|cach-dung)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     }
     return h(React.Fragment, null,
       h(NS.Header, { onNav: nav, lang: props.lang }),
       h(NS.LandingHero, { onCTA: nav }),
       h(NS.CollectionGrid, { onSelect: setSelected, items: data.products }),
+      h(GuideBand, { lang: props.lang, onOpen: function () { setModal("guide"); } }),
       h(FinderBand, { lang: props.lang, onOpen: function () { setModal("finder"); } }),
       h(NS.GiftSetsList, { items: data.giftSets }),
       h(DesignBand, { lang: props.lang }),
@@ -802,6 +854,7 @@
       h(NS.StorySection, { story: data.story }),
       h(CouponSection, { config: data.coupon, ui: (data.ui || {}).form }),
       h(NS.Footer, { contact: data.contact }),
+      modal === "guide" && h(GuideDialog, { lang: props.lang, onClose: closeModal }),
       modal === "story" && h(StoryJourney, { story: data.story, lang: props.lang, onClose: closeModal }),
       modal === "finder" && h(GiftFinder, { finder: data.finder, products: data.products, giftSets: data.giftSets, lang: props.lang, onClose: closeModal,
         onOpenProduct: function (p) { setSelected(p); } }),
@@ -809,6 +862,7 @@
       modal === "workshop" && h("div", { className: "overlay", onClick: closeModal },
         h("div", { className: "modal", onClick: stop },
           h("button", { className: "close", "aria-label": props.lang === "en" ? "Close" : "Đóng", onClick: closeModal }, "✕"),
+          h("button", { type: "button", className: "tm-wsl", onClick: function () { setModal("guide"); } }, props.lang === "en" ? "First, see how a cone burns in 3D" : "Xem nụ trầm cháy trong 3D trước buổi học"),
           h(WorkshopForm, { M: M, lang: props.lang }))));
   }
 
