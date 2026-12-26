@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="cart.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="product.css">
-<link rel="stylesheet" href="interactions.css">
+<link rel="stylesheet" href="interactions.css?v=2">
 <style>
   body { margin: 0; background: var(--bg); }
   #app { min-height: 100vh; } /* min-width cho máy tính nằm trong mobile.css */
@@ -471,8 +471,12 @@
         h("button", { className: "close", "aria-label": L("Đóng", "Close"), onClick: props.onClose }, "✕"),
         h("div", { className: "sj__media" },
           chapters.map(function (ch, k) {
-            return h("img", { key: k, src: asset(ch.img), alt: "", className: k === i ? "on" : "", loading: k ? "lazy" : "eager" });
-          })),
+            if (k > i + 1) return null;   // chỉ tải trước ảnh của chặng kế tiếp
+            return h("div", { key: k, className: "sj__pair" + (k === i ? " on" : "") + (ch.imgPerson ? "" : " sj__pair--one") },
+              h("figure", null, h("img", { src: asset(ch.img), alt: "" }), ch.imgPerson && h("figcaption", null, k < 3 ? L("Cây", "The tree") : L("Trầm", "Agarwood"))),
+              ch.imgPerson && h("figure", null, h("img", { src: asset(ch.imgPerson), alt: "" }), h("figcaption", null, L("Người", "Us"))));
+          }),
+          h("span", { className: "sj__note" }, L("Hình minh họa", "Illustration"))),
         h("div", { className: "sj__body" },
           h("div", { className: "pd__eyebrow" }, L("Hành trình của trầm", "The journey of agarwood")),
           h("ol", { className: "sj__steps" }, chapters.map(function (ch, k) {
@@ -481,7 +485,8 @@
           h("div", { className: "sj__chapter", key: i, "aria-live": "polite" },
             h("div", { className: "sj__num" }, (i < 9 ? "0" : "") + (i + 1) + " / " + (chapters.length < 10 ? "0" : "") + chapters.length),
             h("h2", { className: "sj__title" }, c.title),
-            h("p", { className: "sj__text" }, c.text)),
+            h("p", { className: "sj__text" }, c.text),
+            c.person && h("p", { className: "sj__person" }, c.person)),
           h("div", { className: "sj__nav" },
             h("button", { className: "sj__btn sj__btn--ghost", onClick: function () { go(i - 1); }, disabled: i === 0 }, L("← Trước", "← Back")),
             last

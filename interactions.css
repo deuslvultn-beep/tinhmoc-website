@@ -109,9 +109,17 @@ html.tm-intro-on, html.tm-intro-on body { background: #24170f; }
 /* Hành trình của trầm */
 .modal.sj { max-width: 1040px; width: 94%; padding: 0; display: grid; grid-template-columns: 1fr 1fr; height: min(84vh, 640px); overflow: hidden; }
 .sj__media { position: relative; background: var(--tm-espresso-800); overflow: hidden; }
-.sj__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 0.9s ease, transform 6s ease; }
+/* mỗi chặng một cặp ảnh: cây ở trên, người ở dưới */
+.sj__pair { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 3px; opacity: 0; transition: opacity 0.9s ease; }
+.sj__pair.on { opacity: 1; }
+.sj__pair--one { grid-template-rows: 1fr; }
+.sj__pair figure { position: relative; margin: 0; overflow: hidden; min-height: 0; min-width: 0; }
+.sj__pair figure::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(26,14,6,.62)); }
+.sj__pair figcaption { position: absolute; z-index: 1; left: 18px; bottom: 12px; font: italic 400 22px/1.2 var(--font-display); color: var(--tm-cream-50); }
+.sj__note { position: absolute; z-index: 1; right: 14px; bottom: 12px; font: 400 11px/1.4 var(--font-sans); color: var(--tm-cream-50); opacity: .8; }
+.sj__media img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s ease; }
 #app .sj__media img { height: 100%; }
-.sj__media img.on { opacity: 1; transform: scale(1); }
+.sj__pair.on img { transform: scale(1); }
 .sj__body { padding: 48px 44px 36px; display: flex; flex-direction: column; overflow-y: auto; }
 .sj__steps { list-style: none; display: flex; gap: 0; margin: 18px 0 32px; padding: 0; position: relative; }
 .sj__steps li { flex: 1; position: relative; }
@@ -122,6 +130,7 @@ html.tm-intro-on, html.tm-intro-on body { background: #24170f; }
 .sj__chapter { flex: 1; animation: tm-rise 0.6s ease both; opacity: 0; transform: translateY(10px); }
 .sj__title { font: italic 400 48px/1.05 var(--font-display); color: var(--fg1); margin: 0 0 16px; }
 .sj__text { font: 400 16px/1.75 var(--font-serif); color: var(--fg1); margin: 0; max-width: 420px; }
+.sj__person { font: italic 400 22px/1.45 var(--font-display); color: var(--fg1); margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--border-strong); max-width: 440px; }
 .sj__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
 
 /* Tìm quà hợp ý */
@@ -171,7 +180,10 @@ html.tm-intro-on, html.tm-intro-on body { background: #24170f; }
   .fb__smoke { display: none; }
   .fb__btn { justify-self: start; }
   .modal.sj { display: block; height: auto; max-width: 640px !important; padding: 0 !important; overflow-y: auto; }
-  .sj__media { height: 240px; }
+  .sj__media { height: 260px; }
+  .sj__pair { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .sj__pair--one { grid-template-columns: 1fr; }
+  .sj__person { font-size: 20px; }
   .sj__body { padding: 24px 22px calc(24px + env(safe-area-inset-bottom)); overflow: visible; }
   .sj .close { position: sticky !important; top: 8px !important; display: block; margin: 8px 8px -52px auto; z-index: 3; background: var(--bg); border-radius: 50%; }
   .modal.gf { padding: 36px 22px calc(28px + env(safe-area-inset-bottom)) !important; }
@@ -193,7 +205,7 @@ html.tm-intro-on, html.tm-intro-on body { background: #24170f; }
   .tm-intro { display: none; }
   .tm-js .tm-reveal { opacity: 1; transform: none; transition: none; }
   .tm-smoke path, .fb__smoke path, .tm-intro path { stroke-dashoffset: 0 !important; animation: none !important; }
-  .tm-wordmark span, .tm-card, .tm-card > img, .sj__media img { transition: none !important; animation: none !important; }
+  .tm-wordmark span, .tm-card, .tm-card > img, .sj__pair, .sj__media img { transition: none !important; animation: none !important; }
   .sj__chapter, .gf__q, .gf__res { animation: none; opacity: 1; transform: none; }
 }
 

@@ -561,8 +561,8 @@
       "en": "From the Vietnamese household to the way we live now."
     },
     "body": {
-      "vi": "Trầm không mọc sẵn trong cây — nó thành hình nơi vết thương. Dó bầu dồn nhựa về chỗ đau suốt mười mấy năm, cho đến khi tổn thương hóa thành hương. Tinh Mộc chỉ giữ lại phần ấy — một nụ, một nén, một chiếc vòng.",
-      "en": "Agarwood does not grow ready-made — it forms where the tree is wounded. For a decade and more the dó bầu draws resin to the hurt, until the wound turns into scent. Tinh Mộc keeps only that part — a cone, a stick, a bracelet."
+      "vi": "Trầm không mọc sẵn trong cây — nó thành hình nơi vết thương. Dó bầu dồn nhựa về chỗ đau suốt mười mấy năm, cho đến khi tổn thương hóa thành hương. Con người cũng có những vết thương như vậy. Tinh Mộc chỉ giữ lại phần ấy — một nụ, một nén, một chiếc vòng.",
+      "en": "Agarwood does not grow ready-made — it forms where the tree is wounded. For a decade and more the dó bầu draws resin to the hurt, until the wound turns into scent. People carry wounds like these too. Tinh Mộc keeps only that part — a cone, a stick, a bracelet."
     },
     "cta": {
       "vi": "Đọc câu chuyện →",
@@ -575,10 +575,15 @@
           "en": "The dó bầu tree"
         },
         "text": {
-          "vi": "Dó bầu mọc trên những triền rừng miền Trung Việt Nam. Thân gỗ nhạt màu, chưa mang mùi hương nào.",
-          "en": "Dó bầu grows on the forested slopes of central Vietnam. Its pale wood carries no scent yet."
+          "vi": "Một hạt dó rơi xuống triền rừng miền Trung rồi lớn lên. Hạt không chọn được mảnh đất mình rơi. Người trồng chăm đất, giữ nước, rồi chờ. Thân gỗ lúc này còn nhạt, chưa có mùi hương.",
+          "en": "A dó seed falls on a forest slope in central Vietnam and grows. It did not choose the ground it fell on. The grower tends the soil, keeps the water, and waits. The wood is still pale and has no scent."
         },
-        "img": "photo-temple-roof.jpg"
+        "person": {
+          "vi": "Ta cũng không chọn được nơi mình sinh ra. Nhưng lớn lên thành người thế nào thì phần lớn là việc của mình. Chăm mình cũng như chăm cây, mỗi ngày một ít.",
+          "en": "We do not choose where we are born either. But who we grow into is largely up to us. Caring for yourself is like caring for a tree, a little each day."
+        },
+        "img": "cau-chuyen-1-cay.jpg",
+        "imgPerson": "cau-chuyen-1-nguoi.jpg"
       },
       {
         "title": {
@@ -586,10 +591,15 @@
           "en": "The wound"
         },
         "text": {
-          "vi": "Khi thân cây bị tổn thương, dó bầu tiết nhựa dồn về chỗ đau để tự chữa lành.",
-          "en": "When the trunk is wounded, the tree draws resin to the hurt to heal itself."
+          "vi": "Gió bão làm gãy cành, sâu đục vào thân. Cây không bỏ chạy được. Nó đứng lại đó, và dồn nhựa về chỗ đau.",
+          "en": "Storms break its branches, insects bore into the trunk. The tree cannot run. It stays, and sends resin to where it hurts."
         },
-        "img": "illustration-linh-thu.png"
+        "person": {
+          "vi": "Người thì đau ở chỗ không ai thấy: một lời nói, một lần mất mát, áp lực lúc nào cũng phải ổn. Dám nhận là mình đang đau, đó đã là bước đầu tiên.",
+          "en": "People hurt where no one can see: a few words, a loss, the pressure to always be fine. Admitting that it hurts is already the first step."
+        },
+        "img": "cau-chuyen-2-cay.jpg",
+        "imgPerson": "cau-chuyen-2-nguoi.jpg"
       },
       {
         "title": {
@@ -597,10 +607,15 @@
           "en": "Gathering scent"
         },
         "text": {
-          "vi": "Suốt mười mấy năm, nhựa thấm dần vào thớ gỗ. Gỗ sẫm lại, và bắt đầu thơm.",
-          "en": "Over a decade and more, resin seeps into the grain. The wood darkens — and begins to smell sweet."
+          "vi": "Suốt mười mấy năm, nhựa thấm dần vào thớ gỗ. Gỗ sẫm lại và bắt đầu thơm. Vết thương vẫn ở đó, nhưng đã khác đi.",
+          "en": "Over a decade and more, resin seeps into the grain. The wood darkens and begins to smell sweet. The wound is still there, but it has changed."
         },
-        "img": "product-flatlay-premium.jpg"
+        "person": {
+          "vi": "Chuyện cũ không biến mất. Mỗi sáng ta dậy, làm tiếp một việc nhỏ, có hôm nhờ một người ngồi cạnh. Rồi một ngày nhìn lại, ta thấy mình vững hơn trước.",
+          "en": "What happened does not disappear. Each morning we get up and do one more small thing, some days with someone sitting beside us. Then one day we look back and find we stand firmer than before."
+        },
+        "img": "cau-chuyen-3-cay.jpg",
+        "imgPerson": "cau-chuyen-3-nguoi.jpg"
       },
       {
         "title": {
@@ -608,10 +623,15 @@
           "en": "Selecting"
         },
         "text": {
-          "vi": "Người thợ tách riêng phần gỗ đã kết trầm, chỉ giữ lại phần thơm nhất.",
-          "en": "Craftspeople separate the resinous wood, keeping only the most fragrant part."
+          "vi": "Người thợ tách từng lớp gỗ, bỏ phần xốp, chỉ giữ phần đã kết trầm.",
+          "en": "The craftsman opens the wood layer by layer, clears away the soft part, and keeps only what has turned to agarwood."
         },
-        "img": "product-dac-ma.jpg"
+        "person": {
+          "vi": "Nỗi đau tự nó không có ý nghĩa gì. Chính ta chọn giữ lại điều gì từ nó, và đặt điều gì xuống.",
+          "en": "Pain has no meaning of its own. We are the ones who choose what to keep from it, and what to put down."
+        },
+        "img": "cau-chuyen-4-cay.jpg",
+        "imgPerson": "cau-chuyen-4-nguoi.jpg"
       },
       {
         "title": {
@@ -619,10 +639,15 @@
           "en": "Crafting"
         },
         "text": {
-          "vi": "Trầm được nghiền mịn, se thành nụ, nén, hoặc tiện thành hạt vòng — hoàn toàn thủ công.",
-          "en": "The agarwood is ground, shaped into cones and sticks, or turned into beads — entirely by hand."
+          "vi": "Trầm được nghiền mịn, se thành nụ, thành nén, hoặc tiện thành hạt vòng. Tất cả đều làm bằng tay.",
+          "en": "The agarwood is ground fine, then shaped into cones and sticks, or turned into beads. All of it by hand."
         },
-        "img": "product-flatlay-standard.jpg"
+        "person": {
+          "vi": "Không có khuôn sẵn cho một đời người. Ta nặn ra mình bằng những việc nhỏ làm đi làm lại mỗi ngày.",
+          "en": "There is no ready mould for a life. We shape ourselves through the small things we do again and again, every day."
+        },
+        "img": "cau-chuyen-5-cay.jpg",
+        "imgPerson": "cau-chuyen-5-nguoi.jpg"
       },
       {
         "title": {
@@ -630,13 +655,18 @@
           "en": "To your hands"
         },
         "text": {
-          "vi": "Một nụ cho buổi sớm, một nén cho buổi chiều. Hương giữ nếp nhà — nếp nhà giữ phúc.",
-          "en": "A cone for the morning, a stick for the evening. Scent keeps the household — the household keeps its blessing."
+          "vi": "Một nụ cho buổi sớm, một nén cho buổi chiều. Nụ nào rồi cũng tàn, nên lúc còn thơm mới đáng để ý. Hương giữ nếp nhà, nếp nhà giữ phúc.",
+          "en": "A cone for the morning, a stick for the evening. Every cone burns out, which is why its scent is worth noticing now. Scent keeps the household, the household keeps its blessing."
         },
-        "img": "product-duong-phuc.jpg"
+        "person": {
+          "vi": "Đời mình cũng có hạn như vậy. Thắp một nụ, ngồi xuống, và hỏi: hôm nay mình muốn sống thế nào?",
+          "en": "Our time is limited too. Light a cone, sit down, and ask: how do I want to live today?"
+        },
+        "img": "cau-chuyen-6-cay.jpg",
+        "imgPerson": "cau-chuyen-6-nguoi.jpg"
       }
     ],
-    "_huongdan": "chapters: các chặng của cửa sổ 'Hành trình của trầm' (nút Đọc câu chuyện). Nội dung viết tạm từ đoạn câu chuyện, Tinh Mộc có thể sửa."
+    "_huongdan": "chapters: các chặng của cửa sổ 'Hành trình của trầm' (nút Đọc câu chuyện). text và img là chuyện của cây, person và imgPerson là chuyện của người. Tinh Mộc có thể sửa."
   },
   "coupon": {
     "eyebrow": {
